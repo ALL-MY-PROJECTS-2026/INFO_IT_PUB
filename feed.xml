@@ -7,6 +7,13 @@
     <language>ko</language>
     <atom:link href="https://pancoit.site/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>파이썬으로 PDF 합치기 프로그램 만들기 14편 사이트에 올리고 오프라인으로 쓰기</title>
+      <link>https://pancoit.site/posts/python-pdf-tool-14-site-offline</link>
+      <guid isPermaLink="true">https://pancoit.site/posts/python-pdf-tool-14-site-offline</guid>
+      <pubDate>Mon, 30 Nov 2026 18:52:00 GMT</pubDate>
+      <description>바깥에서 받던 Pyodide·Pillow·pdf.js·글꼴을 도구 폴더 안으로 옮기고, 서비스 워커로 인터넷 없이 다시 열 수 있게 한 뒤, 이름이 같은 파일이 덮이던 문제를 고쳐 올린 주소에서 다시 시험했습니다.</description>
+    </item>
+    <item>
       <title>파이썬으로 PDF 합치기 프로그램 만들기 13편 웹 버전 시험과 고치기</title>
       <link>https://pancoit.site/posts/python-pdf-tool-13-web-test</link>
       <guid isPermaLink="true">https://pancoit.site/posts/python-pdf-tool-13-web-test</guid>
