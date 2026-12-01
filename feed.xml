@@ -7,6 +7,13 @@
     <language>ko</language>
     <atom:link href="https://pancoit.site/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>자바스크립트로 동영상 용량 줄이기 프로그램 만들기 2편 비트레이트 계산과 설계</title>
+      <link>https://pancoit.site/posts/js-video-size-tool-02-design</link>
+      <guid isPermaLink="true">https://pancoit.site/posts/js-video-size-tool-02-design</guid>
+      <pubDate>Tue, 01 Dec 2026 11:41:00 GMT</pubDate>
+      <description>목표 용량을 영상 길이로 나눠 비트레이트를 계산하고, 해상도별 점 하나당 비트로 화질 기준을 잡은 뒤 흐름도·화면 스케치·함수·예외·시험 항목을 정리했습니다.</description>
+    </item>
+    <item>
       <title>자바스크립트로 동영상 용량 줄이기 프로그램 만들기 1편 요구사항 정리</title>
       <link>https://pancoit.site/posts/js-video-size-tool-01-requirements</link>
       <guid isPermaLink="true">https://pancoit.site/posts/js-video-size-tool-01-requirements</guid>
