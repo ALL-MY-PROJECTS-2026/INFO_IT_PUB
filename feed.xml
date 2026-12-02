@@ -7,6 +7,13 @@
     <language>ko</language>
     <atom:link href="https://pancoit.site/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>자바스크립트로 동영상 용량 줄이기 프로그램 만들기 3편 구성도와 동작 설계</title>
+      <link>https://pancoit.site/posts/js-video-size-tool-03-architecture</link>
+      <guid isPermaLink="true">https://pancoit.site/posts/js-video-size-tool-03-architecture</guid>
+      <pubDate>Wed, 02 Dec 2026 12:24:00 GMT</pubDate>
+      <description>컨텍스트 다이어그램, 업무 흐름도, 시스템 구성도, 데이터 흐름도, 시퀀스·상태 다이어그램을 draw.io로 그리고, MP4 라이브러리 세 가지를 비교해 Mediabunny로 정했습니다. 데이터·오류 정의와 요구사항 추적표까지 만들었습니다.</description>
+    </item>
+    <item>
       <title>자바스크립트로 동영상 용량 줄이기 프로그램 만들기 2편 비트레이트 계산과 설계</title>
       <link>https://pancoit.site/posts/js-video-size-tool-02-design</link>
       <guid isPermaLink="true">https://pancoit.site/posts/js-video-size-tool-02-design</guid>
