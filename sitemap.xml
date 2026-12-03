@@ -2,37 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pancoit.site/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://pancoit.site/posts/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://pancoit.site/about/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://pancoit.site/contact/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://pancoit.site/privacy/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://pancoit.site/terms/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://pancoit.site/tools/pdf/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -48,6 +48,11 @@
   <url>
     <loc>https://pancoit.site/posts/js-video-size-tool-03-architecture/</loc>
     <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://pancoit.site/posts/js-video-size-tool-04-info-plan/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -122,12 +127,12 @@
   </url>
   <url>
     <loc>https://pancoit.site/category/%EB%8F%99%EC%98%81%EC%83%81%20%EB%8F%84%EA%B5%AC/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://pancoit.site/category/PDF%20%EB%8F%84%EA%B5%AC/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>
