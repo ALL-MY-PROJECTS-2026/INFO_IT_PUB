@@ -7,6 +7,13 @@
     <language>ko</language>
     <atom:link href="https://pancoit.site/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>자바스크립트로 동영상 용량 줄이기 프로그램 만들기 5편 Web Worker로 압축하고 목표 용량 맞추기</title>
+      <link>https://pancoit.site/posts/js-video-size-tool-05-compress</link>
+      <guid isPermaLink="true">https://pancoit.site/posts/js-video-size-tool-05-compress</guid>
+      <pubDate>Fri, 04 Dec 2026 12:50:00 GMT</pubDate>
+      <description>Web Worker에서 Mediabunny로 영상을 다시 압축하고 진행률과 남은 시간을 보여 줬습니다. 목표 10MB를 넘은 바다 일몰 영상은 비트레이트를 줄여 세 번째에 맞췄고, 걸린 시간이 마지막 압축만 나오던 오류와 인터넷이 끊기면 압축이 멈추던 오류를 고쳤습니다.</description>
+    </item>
+    <item>
       <title>자바스크립트로 동영상 용량 줄이기 프로그램 만들기 4편 영상 정보 읽기와 계산</title>
       <link>https://pancoit.site/posts/js-video-size-tool-04-info-plan</link>
       <guid isPermaLink="true">https://pancoit.site/posts/js-video-size-tool-04-info-plan</guid>
