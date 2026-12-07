@@ -7,6 +7,13 @@
     <language>ko</language>
     <atom:link href="https://pancoit.site/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>자바스크립트로 동영상 용량 줄이기 프로그램 만들기 6편 화질과 시간 시험</title>
+      <link>https://pancoit.site/posts/js-video-size-tool-06-quality-time</link>
+      <guid isPermaLink="true">https://pancoit.site/posts/js-video-size-tool-06-quality-time</guid>
+      <pubDate>Mon, 07 Dec 2026 19:47:00 GMT</pubDate>
+      <description>만든 도구로 숲개울·바다 일몰 영상을 해상도·프레임·목표 용량을 바꿔 줄이고 결과 크기와 SSIM, 걸린 시간을 비교했습니다. 4K를 720p로 줄이면 4K 그대로보다 세 배 넘게 느리던 문제는 캔버스에 한 번만 그려 줄이도록 고쳐 160.7초에서 37.1초가 됐습니다.</description>
+    </item>
+    <item>
       <title>자바스크립트로 동영상 용량 줄이기 프로그램 만들기 5편 Web Worker로 압축하고 목표 용량 맞추기</title>
       <link>https://pancoit.site/posts/js-video-size-tool-05-compress</link>
       <guid isPermaLink="true">https://pancoit.site/posts/js-video-size-tool-05-compress</guid>

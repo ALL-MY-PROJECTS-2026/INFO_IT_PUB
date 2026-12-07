@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+    <!-- 친근한 웹폰트: Do Hyeon(제목) · Gowun Dodum(본문) — 렌더 비차단 로드
+         (한글은 Google 의 unicode-range 서브셋이 효율적이라 유지하고, CSS 만 비차단으로) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap"
+      />
+    </noscript>
+    <meta name="naver-site-verification" content="55ea6272593a6f382821e6df3932406d6ad42d7b" />
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Z15X9WDPP7');(function(){function l(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Z15X9WDPP7';document.head.appendChild(s);}if('requestIdleCallback'in window){requestIdleCallback(l,{timeout:4000});}else{window.addEventListener('load',function(){setTimeout(l,1500);});}})();</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8566399635146227" crossorigin="anonymous"></script>
+    <link rel="alternate" type="application/rss+xml" title="PANCO_IT RSS" href="https://pancoit.site/feed.xml" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PANCO_IT","url":"https://pancoit.site/","logo":"https://pancoit.site/og-default.png"}</script>
+    <title>자바스크립트로 동영상 용량 줄이기 프로그램 만들기 6편 화질과 시간 시험 — PANCO_IT</title>
+    <meta name="description" content="만든 도구로 숲개울·바다 일몰 영상을 해상도·프레임·목표 용량을 바꿔 줄이고 결과 크기와 SSIM, 걸린 시간을 비교했습니다. 4K를 720p로 줄이면 4K 그대로보다 세 배 넘게 느리던 문제는 캔버스에 한 번만 그려 줄이도록 고쳐 160.7초에서 37.1초가 됐습니다." />
+    <link rel="canonical" href="https://pancoit.site/posts/js-video-size-tool-06-quality-time/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PANCO_IT" />
+    <meta property="og:title" content="자바스크립트로 동영상 용량 줄이기 프로그램 만들기 6편 화질과 시간 시험 — PANCO_IT" />
+    <meta property="og:description" content="만든 도구로 숲개울·바다 일몰 영상을 해상도·프레임·목표 용량을 바꿔 줄이고 결과 크기와 SSIM, 걸린 시간을 비교했습니다. 4K를 720p로 줄이면 4K 그대로보다 세 배 넘게 느리던 문제는 캔버스에 한 번만 그려 줄이도록 고쳐 160.7초에서 37.1초가 됐습니다." />
+    <meta property="og:url" content="https://pancoit.site/posts/js-video-size-tool-06-quality-time/" />
+    <meta property="og:image" content="https://pancoit.site/uploads/videotool-06-01.png" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="article:published_time" content="2026-12-07T19:47" />
+    <meta property="article:modified_time" content="2026-12-07T19:47" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="자바스크립트로 동영상 용량 줄이기 프로그램 만들기 6편 화질과 시간 시험 — PANCO_IT" />
+    <meta name="twitter:description" content="만든 도구로 숲개울·바다 일몰 영상을 해상도·프레임·목표 용량을 바꿔 줄이고 결과 크기와 SSIM, 걸린 시간을 비교했습니다. 4K를 720p로 줄이면 4K 그대로보다 세 배 넘게 느리던 문제는 캔버스에 한 번만 그려 줄이도록 고쳐 160.7초에서 37.1초가 됐습니다." />
+    <meta name="twitter:image" content="https://pancoit.site/uploads/videotool-06-01.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"자바스크립트로 동영상 용량 줄이기 프로그램 만들기 6편 화질과 시간 시험","description":"만든 도구로 숲개울·바다 일몰 영상을 해상도·프레임·목표 용량을 바꿔 줄이고 결과 크기와 SSIM, 걸린 시간을 비교했습니다. 4K를 720p로 줄이면 4K 그대로보다 세 배 넘게 느리던 문제는 캔버스에 한 번만 그려 줄이도록 고쳐 160.7초에서 37.1초가 됐습니다.","image":"https://pancoit.site/uploads/videotool-06-01.png","author":{"@type":"Person","name":"PANCO_IT"},"publisher":{"@type":"Organization","name":"PANCO_IT"},"datePublished":"2026-12-07T19:47","dateModified":"2026-12-07T19:47","mainEntityOfPage":{"@type":"WebPage","@id":"https://pancoit.site/posts/js-video-size-tool-06-quality-time/"},"keywords":"동영상 용량 줄이기, 동영상 화질, SSIM, Mediabunny, 자바스크립트"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://pancoit.site/"},{"@type":"ListItem","position":2,"name":"동영상 도구","item":"https://pancoit.site/category/%EB%8F%99%EC%98%81%EC%83%81%20%EB%8F%84%EA%B5%AC/"},{"@type":"ListItem","position":3,"name":"자바스크립트로 동영상 용량 줄이기 프로그램 만들기 6편 화질과 시간 시험","item":"https://pancoit.site/posts/js-video-size-tool-06-quality-time/"}]}</script>
+    <!-- FOUC 방지: 기본은 라이트 모드, 사용자가 토글로 바꾼 경우만 그 값 사용 -->
+    <script>
+      (function () {
+        try {
+          document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BQMyTkLf.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-BCrAd34n.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CoohVUC5.css">
+  </head>
+  <body>
+    <div id="root"><a class="skip-link" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="container site-header__inner"><a class="brand" href="/">PANCO<span>_</span>IT</a><nav class="nav" aria-label="주요 메뉴"><a href="/">홈</a><a aria-current="page" class="active" href="/posts/">전체 글</a><a href="/tools/pdf/">만든 도구</a><a href="/about/">소개</a><a href="/contact/">문의</a><button class="theme-toggle" aria-label="화면 테마: 라이트 — 누르면 보호" title="테마: 라이트 → 보호"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg></button></nav></div></header><main id="main" class="container"><div class="reading-progress" style="width:0%" aria-hidden="true"></div><div class="post-layout"><article><nav class="breadcrumbs" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/category/%EB%8F%99%EC%98%81%EC%83%81%20%EB%8F%84%EA%B5%AC/">동영상 도구</a></li><li><span aria-current="page">자바스크립트로 동영상 용량 줄이기 프로그램 만들기 6편 화질과 시간 시험</span></li></ol></nav><header class="post-header"><a class="tag" href="/category/%EB%8F%99%EC%98%81%EC%83%81%20%EB%8F%84%EA%B5%AC/">동영상 도구</a><h1 style="margin-top:0.75rem">자바스크립트로 동영상 용량 줄이기 프로그램 만들기 6편 화질과 시간 시험</h1><div class="post-header__meta"><span>PANCO_IT</span><time dateTime="2026-12-07T19:47">2026년 12월 7일 19:47</time></div><div class="tag-row" style="margin-top:1rem"><span class="tag">#<!-- -->동영상 용량 줄이기</span><span class="tag">#<!-- -->동영상 화질</span><span class="tag">#<!-- -->SSIM</span><span class="tag">#<!-- -->Mediabunny</span><span class="tag">#<!-- -->자바스크립트</span></div></header><div id="article-body" class="prose" style="margin-top:2rem"><p><a href="https://pancoit.site/posts/js-video-size-tool-04-info-plan/" target="_blank" rel="noopener noreferrer">4편</a>에서는 점 하나당 비트가 0.04보다 적으면 안내 문구를 띄우게 했습니다. &quot;해상도나 프레임을 낮추면 기준에 맞습니다&quot;라는 문구입니다. 0.04는 2편에서 재 보지 않고 정한 값이라, 정말 낮추면 화질이 나아지는지는 아직 모릅니다.</p>
+<p>이번 편에서는 <a href="https://pancoit.site/posts/js-video-size-tool-05-compress/" target="_blank" rel="noopener noreferrer">5편</a>까지 만든 도구로 시험을 했습니다. 같은 영상을 해상도·프레임·목표 용량을 바꿔 가며 줄이고, 결과 크기와 화질, 걸린 시간을 비교했습니다. 시험은 12월 5일 기준으로 크롬 158에서 했습니다.</p>
+<h2 id="시험-조건"><a href="#시험-조건">시험 조건</a></h2>
+<p>시험 영상은 1편에서 받은 연습 영상 가운데 숲개울과 바다 일몰입니다.</p>
+<table><thead><tr><th>영상</th><th>해상도 · 프레임</th><th>길이</th><th>크기</th><th>장면</th></tr></thead><tbody><tr><td>숲개울</td><td>3840×2160 · 29.97fps</td><td>1:00.07</td><td>186.0MB</td><td>물살과 나뭇잎이 쉬지 않고 움직임</td></tr><tr><td>바다 일몰</td><td>3840×2160 · 60fps</td><td>0:48.43</td><td>150.5MB</td><td>하늘이 화면 절반, 물결만 잔잔히 움직임</td></tr></tbody></table>
+<p>화질은 SSIM으로 비교했습니다. SSIM은 두 화면의 밝기·대비·무늬가 얼마나 닮았는지 0에서 1 사이로 나타낸 값입니다. 1이면 같은 화면이고, 낮을수록 원본과 다릅니다.</p>
+<p>원본과 결과의 크기를 1920×1080으로 맞춘 뒤 비교했습니다. 모니터 한 화면에 꽉 차게 볼 때가 기준입니다. ffmpeg의 <code>ssim</code> 필터로 모든 프레임을 비교해 평균을 냈습니다.</p>
+<p>모든 실행에서 페이지가 이 노트북 밖으로 보낸 요청은 0건이었습니다.</p>
+<h2 id="숲개울-영상-시험"><a href="#숲개울-영상-시험">숲개울 영상 시험</a></h2>
+<p>목표 25MB에서는 해상도를 원본·1080p·720p로 바꿨습니다. 10MB는 1080p와 720p, 50MB는 1080p만 넣었습니다. 크기 줄이는 코드를 고친 뒤의 값입니다.</p>
+<table><thead><tr><th>목표</th><th>해상도</th><th>점 하나당 비트</th><th>결과 크기(바이트)</th><th>영상 비트레이트</th><th>SSIM</th></tr></thead><tbody><tr><td>25MB</td><td>원본(4K)</td><td>0.012</td><td>23,848,294</td><td>3,045kbps</td><td>0.717</td></tr><tr><td>25MB</td><td>1080p</td><td>0.049</td><td>22,392,094</td><td>2,852kbps</td><td>0.794</td></tr><tr><td>25MB</td><td>720p</td><td>0.110</td><td>20,963,618</td><td>2,661kbps</td><td>0.814</td></tr><tr><td>10MB</td><td>1080p</td><td>0.018</td><td>9,593,883</td><td>1,147kbps</td><td>0.653</td></tr><tr><td>10MB</td><td>720p</td><td>0.041</td><td>9,624,825</td><td>1,151kbps</td><td>0.750</td></tr><tr><td>50MB</td><td>1080p</td><td>0.100</td><td>40,117,977</td><td>5,213kbps</td><td>0.818</td></tr></tbody></table>
+<p>같은 25MB에서는 4K를 그대로 둔 결과가 가장 낮았습니다. 비트레이트는 거의 같아도 4K는 점이 1080p의 네 배입니다. 점 하나에 돌아가는 비트가 4분의 1로 줄어듭니다.</p>
+<p>720p 25MB는 0.814, 1080p 50MB는 0.818입니다. 숲개울처럼 화면 전체가 움직이는 영상에서는 용량을 두 배로 늘려 1080p를 지켜도 720p와 0.004 차이였습니다.</p>
+<p>10MB에서는 1080p가 0.653까지 떨어졌고, 720p로 줄이면 0.750이었습니다.</p>
+<h2 id="바다-일몰-영상-시험"><a href="#바다-일몰-영상-시험">바다 일몰 영상 시험</a></h2>
+<p>바다 일몰 영상은 60fps라서 프레임을 30fps로 낮춘 조건도 넣었습니다. 목표는 모두 25MB입니다.</p>
+<table><thead><tr><th>해상도</th><th>프레임</th><th>점 하나당 비트</th><th>결과 크기(바이트)</th><th>SSIM</th><th>시도</th><th>걸린 시간</th></tr></thead><tbody><tr><td>원본(4K)</td><td>60fps</td><td>0.008</td><td>24,856,092</td><td>0.915</td><td>2번</td><td>182.6초</td></tr><tr><td>1080p</td><td>60fps</td><td>0.031</td><td>24,277,059</td><td>0.937</td><td>3번</td><td>295.1초</td></tr><tr><td>1080p</td><td>30fps</td><td>0.061</td><td>23,417,059</td><td>0.944</td><td>1번</td><td>53.9초</td></tr><tr><td>720p</td><td>60fps</td><td>0.069</td><td>24,516,105</td><td>0.929</td><td>3번</td><td>287.9초</td></tr><tr><td>720p</td><td>30fps</td><td>0.137</td><td>21,993,908</td><td>0.930</td><td>1번</td><td>65.0초</td></tr></tbody></table>
+<p>60fps를 그대로 두면 처음 결과가 모두 목표를 넘었습니다. 그래서 5편에서 만든 다시 압축을 두세 번 거쳤습니다. 30fps로 낮추면 한 번에 목표 아래로 들어왔고, 시간도 60fps의 5분의 1 안팎입니다.</p>
+<p>4K 60fps를 그대로 두면 하늘에 네모난 얼룩이 생깁니다.</p>
+<p><img alt="바다 일몰 4K 60fps를 25MB로 줄인 화면. 점 하나당 0.008비트, 24.9MB · 182.6초 · 2번째에 맞춤, 오른쪽 결과 장면의 하늘에 네모난 얼룩" src="/uploads/videotool-06-01.png" loading="lazy"/></p>
+<p>1080p 30fps로 바꾸면 같은 24.2초 장면의 하늘이 원본처럼 매끈합니다. 바다 일몰 시험에서 SSIM도 이 조건이 가장 높았습니다.</p>
+<p><img alt="바다 일몰을 1080p 30fps 25MB로 줄인 화면. 점 하나당 0.061비트, 23.4MB · 53.9초, 원본과 결과 장면이 거의 같음" src="/uploads/videotool-06-02.png" loading="lazy"/></p>
+<p>받은 파일은 크롬에서 1920×1080, 48.43초 길이로 재생됩니다.</p>
+<p><img alt="받은 1080p 30fps 파일을 크롬에서 열어 24초 부근에서 멈춘 화면. 수평선 위 산과 노을" src="/uploads/videotool-06-03.png" loading="lazy"/></p>
+<h2 id="점-하나당-비트-기준-확인"><a href="#점-하나당-비트-기준-확인">점 하나당 비트 기준 확인</a></h2>
+<p>안내 문구는 점 하나당 비트가 0.012, 0.018, 0.008, 0.031인 조건에서 나왔습니다. 압축이 끝나면 화면에서 문구가 지워져 결과 화면에는 보이지 않습니다.</p>
+<p>숲개울에서는 기준 아래 조건의 SSIM(0.717, 0.653)이 기준 위 조건(0.750~0.818)보다 모두 낮았습니다. 바다 일몰은 반대입니다. 기준 아래인 1080p 60fps가 0.937로, 기준 위인 720p(0.929, 0.930)보다 높게 나왔습니다. 0.008비트인 4K도 0.915였으니 숲개울의 어느 조건보다 높습니다.</p>
+<p>같은 0.04라도 영상 내용에 따라 화질이 크게 다르니, 이 값 하나로 화질을 판정할 수는 없습니다. 다만 기준 아래 조건은 어느 것이든 해상도나 프레임을 낮추면 SSIM이 올랐습니다. 숲개울 4K는 1080p로, 숲개울 10MB 1080p는 720p로 바꾸면 나아집니다. 바다 일몰 4K 60fps와 1080p 60fps보다는 1080p 30fps가 높은 값입니다. 그래서 기준값과 안내 문구는 그대로 둡니다.</p>
+<h2 id="해상도를-낮출-때-걸린-시간"><a href="#해상도를-낮출-때-걸린-시간">해상도를 낮출 때 걸린 시간</a></h2>
+<p>처음 시험에서 숲개울 25MB는 해상도를 낮출수록 오래 걸렸습니다. 노트북에서 다른 작업이 거의 없을 때 다시 실행한 값입니다.</p>
+<table><thead><tr><th>해상도</th><th>걸린 시간</th></tr></thead><tbody><tr><td>원본(4K)</td><td>51.2초</td></tr><tr><td>1080p</td><td>117.4초</td></tr><tr><td>720p</td><td>160.7초</td></tr></tbody></table>
+<p><img alt="숲개울 영상을 720p 25MB로 줄인 화면. 20.6MB (20,619,220바이트) · 목표 25.0MB · 160.7초" src="/uploads/videotool-06-04.png" loading="lazy"/></p>
+<p>만드는 점이 가장 적은 720p가 4K를 그대로 둔 것보다 세 배 넘게 걸렸습니다. 5편 기록에서 1080p 25MB는 52.4초였는데, 같은 코드가 두 배 넘게 걸린 셈입니다. 그사이 크롬이 158.0.8127.37에서 158.0.8127.108로 업데이트됐습니다. 옛 버전을 다시 설치해 비교하지는 않았습니다.</p>
+<p>원인을 좁히려고 처음 20초만 소리 없이 압축하는 시험 페이지를 따로 만들었습니다. 인코더에 <code>hardwareAcceleration: &#x27;prefer-hardware&#x27;</code>를 줘도 1080p 결과는 7,119,732바이트로 그대로였습니다. 인코더 설정은 원인이 아닙니다. 4K를 그대로 둘 때는 빠르니, 느린 곳은 크기를 줄이는 단계입니다.</p>
+<p>5편의 <code>worker.js</code>는 Mediabunny에 <code>width</code>와 <code>height</code>를 넘겨 크기를 줄였습니다.</p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">video</span><span style="color:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  ...</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(resize </span><span style="color:#D73A49;--shiki-dark:#F97583">?</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { width: plan.outWidth, height: plan.outHeight, fit: </span><span style="color:#032F62;--shiki-dark:#9ECBFF">&#x27;fill&#x27;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> } </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {}),</span></span></code></pre>
+<p>Mediabunny는 크기를 바꿀 때 프레임을 캔버스에 그린 뒤 절반씩 줄여 다시 그립니다. 마지막 그리기에서는 캔버스의 <code>imageSmoothingQuality</code>를 <code>&#x27;high&#x27;</code>로 둡니다. 4K에서 720p로 갈 때는 1080p보다 줄이는 단계가 하나 더 있습니다.</p>
+<h2 id="크기-줄이는-코드-고치기"><a href="#크기-줄이는-코드-고치기">크기 줄이는 코드 고치기</a></h2>
+<p>Mediabunny의 <code>Conversion</code>에는 프레임마다 부르는 <code>process</code> 함수를 넣을 수 있습니다. 공식 문서에 따르면 이 함수로 크기를 직접 줄여도 됩니다. 그때는 <code>processedWidth</code>와 <code>processedHeight</code>로 결과 크기를 알려 줍니다.</p>
+<p>같은 20초 시험 페이지에서 캔버스에 한 번만 그려 줄이는 방법을 비교했습니다. <code>imageSmoothingQuality</code>는 <code>low</code>·<code>medium</code>·<code>high</code>로 바꿔 가며 실행했습니다.</p>
+<table><thead><tr><th>줄이는 방법</th><th>1080p 시간</th><th>720p 시간</th><th>720p SSIM</th></tr></thead><tbody><tr><td><code>width</code>·<code>height</code>를 Mediabunny에 넘김</td><td>39.7초</td><td>57.4초</td><td>0.818</td></tr><tr><td>한 번 그리기 <code>low</code></td><td>15.6초</td><td>11.3초</td><td>0.813</td></tr><tr><td>한 번 그리기 <code>medium</code></td><td>40.9초</td><td>34.1초</td><td>0.807</td></tr><tr><td>한 번 그리기 <code>high</code></td><td>40.5초</td><td>35.9초</td><td>0.807</td></tr></tbody></table>
+<p>1080p는 어느 방법이든 결과가 7,119,732바이트였습니다. 4K를 정확히 반으로 줄이면 같은 화면이 나옵니다. 그런데 시간은 <code>low</code>만 40% 남짓입니다.</p>
+<p>720p에서 <code>low</code>는 SSIM이 0.005 안쪽으로 낮은 대신 다섯 배 빨랐습니다. 반으로 한 번 줄인 다음 720p로 다시 그려 보기도 했지만, SSIM이 0.813으로 <code>low</code> 한 번 그리기와 같았습니다.</p>
+<p><code>worker.js</code>는 크기를 바꿀 때 <code>process</code>로 직접 그리게 바꿨습니다.</p>
+<p><img alt="VS Code에서 연 worker.js. 9~18행에 OffscreenCanvas를 만들고 sample.draw로 한 번 그리는 shrink 함수, 23행에 process: shrink" src="/uploads/videotool-06-05.png" loading="lazy"/></p>
+<pre class="shiki shiki-themes github-light github-dark" style="background-color:#fff;--shiki-dark-bg:#24292e;color:#24292e;--shiki-dark:#e1e4e8" tabindex="0"><code><span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> resize</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> plan.outWidth </span><span style="color:#D73A49;--shiki-dark:#F97583">!==</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> info.width </span><span style="color:#D73A49;--shiki-dark:#F97583">||</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> plan.outHeight </span><span style="color:#D73A49;--shiki-dark:#F97583">!==</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> info.height;</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">// 크기는 직접 줄인다 — 한 장에 drawImage 한 번(width·height로 맡기면 4K→720p가 4K 그대로보다 세 배 느렸다)</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">let</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ctx </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> shrink</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#E36209;--shiki-dark:#FFAB70">sample</span><span style="color:#24292E;--shiki-dark:#E1E4E8">) </span><span style="color:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  if</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="color:#D73A49;--shiki-dark:#F97583">!</span><span style="color:#24292E;--shiki-dark:#E1E4E8">ctx) {</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    ctx </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#D73A49;--shiki-dark:#F97583"> new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> OffscreenCanvas</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(plan.outWidth, plan.outHeight).</span><span style="color:#6F42C1;--shiki-dark:#B392F0">getContext</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(</span><span style="color:#032F62;--shiki-dark:#9ECBFF">&#x27;2d&#x27;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">    ctx.imageSmoothingQuality </span><span style="color:#D73A49;--shiki-dark:#F97583">=</span><span style="color:#032F62;--shiki-dark:#9ECBFF"> &#x27;low&#x27;</span><span style="color:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  sample.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">draw</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(ctx, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, </span><span style="color:#005CC5;--shiki-dark:#79B8FF">0</span><span style="color:#24292E;--shiki-dark:#E1E4E8">, plan.outWidth, plan.outHeight);</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">  return</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> ctx.canvas;</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">};</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">const</span><span style="color:#005CC5;--shiki-dark:#79B8FF"> conversion</span><span style="color:#D73A49;--shiki-dark:#F97583"> =</span><span style="color:#D73A49;--shiki-dark:#F97583"> await</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> Conversion.</span><span style="color:#6F42C1;--shiki-dark:#B392F0">init</span><span style="color:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  input: </span><span style="color:#D73A49;--shiki-dark:#F97583">new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Input</span><span style="color:#24292E;--shiki-dark:#E1E4E8">({ source: </span><span style="color:#D73A49;--shiki-dark:#F97583">new</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> BlobSource</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(file), formats: </span><span style="color:#005CC5;--shiki-dark:#79B8FF">ALL_FORMATS</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> }),</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  output,</span></span>
+<span class="line"><span style="color:#24292E;--shiki-dark:#E1E4E8">  video: {</span></span>
+<span class="line"><span style="color:#D73A49;--shiki-dark:#F97583">    ...</span><span style="color:#24292E;--shiki-dark:#E1E4E8">(resize </span><span style="color:#D73A49;--shiki-dark:#F97583">?</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> { process: shrink, processedWidth: plan.outWidth, processedHeight: plan.outHeight } </span><span style="color:#D73A49;--shiki-dark:#F97583">:</span><span style="color:#24292E;--shiki-dark:#E1E4E8"> {}),</span></span>
+<span class="line"><span style="color:#6A737D;--shiki-dark:#6A737D">    // … 프레임·코덱·비트레이트는 5편과 같음 …</span></span></code></pre>
+<ul>
+<li><strong>캔버스 준비</strong> (<code>OffscreenCanvas</code>): 결과 크기의 캔버스를 첫 프레임 때 한 번 만들어 계속 씁니다. Worker 안이라 화면에 붙지 않는 <code>OffscreenCanvas</code>를 썼습니다.</li>
+<li><strong>한 번 그리기</strong> (<code>sample.draw</code>): 원본 프레임을 결과 크기로 줄여 한 번에 그립니다. <code>imageSmoothingQuality</code>는 그림을 줄이거나 늘일 때 화질과 속도 가운데 어느 쪽을 앞세울지 브라우저에 알려 주는 값입니다. <code>low</code>가 가장 낮은 화질 단계입니다.</li>
+<li><strong>캔버스 넘기기</strong> (<code>return ctx.canvas</code>): 그린 캔버스를 돌려주면 Mediabunny가 그 화면을 인코더로 보냅니다. 결과 파일의 길이와 프레임은 고치기 전과 같습니다.</li>
+</ul>
+<h2 id="고친-뒤-시험"><a href="#고친-뒤-시험">고친 뒤 시험</a></h2>
+<p>고친 코드로 숲개울과 바다 일몰 시험을 처음부터 다시 실행했습니다. 숲개울 1080p·720p와 바다 일몰 1080p 30fps는 고친 뒤 시간이 절반 아래로 줄었습니다.</p>
+<table><thead><tr><th>조건</th><th>고치기 전</th><th>고친 뒤</th></tr></thead><tbody><tr><td>숲개울 25MB 1080p</td><td>117.4초</td><td>55.0초</td></tr><tr><td>숲개울 25MB 720p</td><td>160.7초</td><td>37.1초</td></tr><tr><td>바다 일몰 25MB 1080p 30fps</td><td>173.6초</td><td>53.9초</td></tr></tbody></table>
+<p><img alt="숲개울 영상을 720p 25MB로 줄인 화면. 21.0MB (20,963,618바이트) · 목표 25.0MB · 37.1초" src="/uploads/videotool-06-06.png" loading="lazy"/></p>
+<p>1080p 결과는 고치기 전과 바이트까지 같습니다. 720p는 결과 크기와 SSIM이 조금씩 다릅니다. 숲개울 25MB는 SSIM이 0.819에서 0.814로 내려갔고, 10MB는 0.729에서 0.750으로 올랐습니다. 바다 일몰 720p는 60fps와 30fps 모두 0.003씩 내려갔습니다.</p>
+<p>마지막은 세로 영상입니다. 빌딩 세로 영상(1080×1920)을 5MB 720p로 줄이면 720×1280 세로 그대로입니다. 결과는 4,101,702바이트로 5편과 같은 파일이었습니다.</p>
+<p>고치기 전과 고친 뒤 코드를 번갈아 두 번씩 실행했습니다. 첫 실행만 31.6초였고 나머지는 13~15초로 고치기 전과 뒤가 다르지 않았습니다. 5편에서 4.2초가 걸린 조건입니다.</p>
+<p>다음 편에서는 이 도구를 사이트에 올려 보겠습니다.</p></div><div style="margin-top:3rem;padding:1.4rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface)"><strong>PANCO_IT</strong><p class="muted" style="margin-top:0.35rem">필요한 프로그램을 직접 만들고 그 과정을 적습니다</p></div><nav class="post-nav" aria-label="이전 글 다음 글"><a class="post-nav__item" href="/posts/js-video-size-tool-05-compress/"><span class="post-nav__label">이전 글</span><span class="post-nav__title">자바스크립트로 동영상 용량 줄이기 프로그램 만들기 5편 Web Worker로 압축하고 목표 용량 맞추기</span></a><span></span></nav></article></div><section><div class="section-title"><h2>관련 글</h2></div><div class="bento"><a class="post-card " href="/posts/js-video-size-tool-05-compress/"><span class="tag" style="align-self:flex-start">동영상 도구</span><h3 style="margin-top:0.75rem">자바스크립트로 동영상 용량 줄이기 프로그램 만들기 5편 Web Worker로 압축하고 목표 용량 맞추기</h3><p>Web Worker에서 Mediabunny로 영상을 다시 압축하고 진행률과 남은 시간을 보여 줬습니다. 목표 10MB를 넘은 바다 일몰 영상은 비트레이트를 줄여 세 번째에 맞췄고, 걸린 시간이 마지막 압축만 나오던 오류와 인터넷이 끊기면 압축이 멈추던 오류를 고쳤습니다.</p><div class="post-card__meta"><time dateTime="2026-12-04T12:50">2026년 12월 4일 12:50</time><span>· <!-- -->동영상 용량 줄이기, Web Worker, Mediabunny</span></div></a><a class="post-card " href="/posts/js-video-size-tool-04-info-plan/"><span class="tag" style="align-self:flex-start">동영상 도구</span><h3 style="margin-top:0.75rem">자바스크립트로 동영상 용량 줄이기 프로그램 만들기 4편 영상 정보 읽기와 계산</h3><p>Mediabunny로 영상 길이·해상도·프레임·크기·소리 여부를 읽고, 2편 계산을 함수로 옮겨 목표 용량에 맞는 비트레이트와 안내 문구를 화면에 보여 줬습니다. 영상 길이가 ffmpeg와 0.04초 다른 이유를 따져 보고, 읽지 못하는 파일을 넣었을 때 앞 영상 정보가 남는 오류를 고쳤습니다.</p><div class="post-card__meta"><time dateTime="2026-12-03T14:05">2026년 12월 3일 14:05</time><span>· <!-- -->동영상 용량 줄이기, 비트레이트, Mediabunny</span></div></a><a class="post-card " href="/posts/js-video-size-tool-02-design/"><span class="tag" style="align-self:flex-start">동영상 도구</span><h3 style="margin-top:0.75rem">자바스크립트로 동영상 용량 줄이기 프로그램 만들기 2편 비트레이트 계산과 설계</h3><p>목표 용량을 영상 길이로 나눠 비트레이트를 계산하고, 해상도별 점 하나당 비트로 화질 기준을 잡은 뒤 흐름도·화면 스케치·함수·예외·시험 항목을 정리했습니다.</p><div class="post-card__meta"><time dateTime="2026-12-01T11:41">2026년 12월 1일 11:41</time><span>· <!-- -->동영상 용량 줄이기, 비트레이트, 자바스크립트</span></div></a><a class="post-card " href="/posts/js-video-size-tool-01-requirements/"><span class="tag" style="align-self:flex-start">동영상 도구</span><h3 style="margin-top:0.75rem">자바스크립트로 동영상 용량 줄이기 프로그램 만들기 1편 요구사항 정리</h3><p>Gmail 25MB·카카오톡 300MB 제한을 원문에서 찾고, 무료 압축 사이트로 4K 1분 영상을 24MB로 줄여 본 결과와 MB 계산 기준 차이를 바탕으로 요구사항 정의서와 유스케이스를 정리했습니다.</p><div class="post-card__meta"><time dateTime="2026-11-30T23:27">2026년 11월 30일 23:27</time><span>· <!-- -->동영상 용량 줄이기, 동영상 압축, 자바스크립트</span></div></a><a class="post-card " href="/posts/js-video-size-tool-03-architecture/"><span class="tag" style="align-self:flex-start">동영상 도구</span><h3 style="margin-top:0.75rem">자바스크립트로 동영상 용량 줄이기 프로그램 만들기 3편 구성도와 동작 설계</h3><p>컨텍스트 다이어그램, 업무 흐름도, 시스템 구성도, 데이터 흐름도, 시퀀스·상태 다이어그램을 draw.io로 그리고, MP4 라이브러리 세 가지를 비교해 Mediabunny로 정했습니다. 데이터·오류 정의와 요구사항 추적표까지 만들었습니다.</p><div class="post-card__meta"><time dateTime="2026-12-02T12:24">2026년 12월 2일 12:24</time><span>· <!-- -->동영상 용량 줄이기, 시퀀스 다이어그램, 데이터 흐름도</span></div></a><a class="post-card " href="/posts/python-pdf-tool-11-mixed-merge-size/"><span class="tag" style="align-self:flex-start">PDF 도구</span><h3 style="margin-top:0.75rem">파이썬으로 PDF 합치기 프로그램 만들기 11편 사진 섞어 합치기와 용량 맞추기</h3><p>PDF와 휴대폰 사진을 한 번에 합치고 결과 전체를 20·10·5MB 아래로 맞추는 기능을 pdf_core.py에 넣었습니다. 처음 코드는 10MB에 8분이 넘게 걸려 줄이는 순서를 고쳤고, 1888년 동화책 스캔으로 다시 실행해 결과를 비교했습니다.</p><div class="post-card__meta"><time dateTime="2026-11-18T11:35">2026년 11월 18일 11:35</time><span>· <!-- -->PDF 합치기, PDF 용량 줄이기, pypdf</span></div></a></div></section></main><footer class="site-footer"><div class="container"><strong>PANCO_IT</strong><p class="muted" style="margin-top:0.4rem">필요한 프로그램을 직접 만들고, 만든 과정을 적습니다.</p><nav class="site-footer__links" aria-label="푸터 메뉴"><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a></nav><p class="muted" style="margin-top:1.25rem;font-size:0.82rem">© 2026 PANCO_IT. All rights reserved.</p></div></footer></div>
+    <!--
+      Google AdSense / 사이트 소유확인:
+      이제 코드를 직접 넣지 않습니다. src/site.config.ts 에서
+        adsense.client = 실제 ca-pub-XXXX,  adsense.review = true (심사) / enabled = true (운영)
+        verification.google = Search Console 인증 코드
+      로 설정하면 빌드 시 모든 페이지 <head> 에 자동 삽입됩니다 (src/lib/head.tsx).
+    -->
+  </body>
+</html>
