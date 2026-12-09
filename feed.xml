@@ -7,6 +7,13 @@
     <language>ko</language>
     <atom:link href="https://pancoit.site/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>자바스크립트로 동영상 용량 줄이기 프로그램 만들기 7편 사이트에 올리기</title>
+      <link>https://pancoit.site/posts/js-video-size-tool-07-site</link>
+      <guid isPermaLink="true">https://pancoit.site/posts/js-video-size-tool-07-site</guid>
+      <pubDate>Wed, 09 Dec 2026 10:26:00 GMT</pubDate>
+      <description>동영상 용량 줄이기 도구를 pancoit.site/tools/video/에 올렸습니다. 배포 다이어그램, 옮긴 파일 크기, 영상을 넣은 뒤 요청 0건 기록, PC 폭과 휴대폰 폭에서 6편과 같은 바이트가 나온 시험을 적었습니다.</description>
+    </item>
+    <item>
       <title>자바스크립트로 동영상 용량 줄이기 프로그램 만들기 6편 화질과 시간 시험</title>
       <link>https://pancoit.site/posts/js-video-size-tool-06-quality-time</link>
       <guid isPermaLink="true">https://pancoit.site/posts/js-video-size-tool-06-quality-time</guid>
