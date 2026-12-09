@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동영상 용량 줄이기 (동영상 도구) | PANCO_IT</title>
+<meta name="description" content="메일·메신저 첨부 용량에 맞춰 동영상 용량을 줄이는 도구입니다. 영상은 브라우저 안에서만 처리하고 서버로 보내지 않습니다.">
+<link rel="canonical" href="https://pancoit.site/tools/video/">
+<meta property="og:title" content="동영상 용량 줄이기 (동영상 도구)">
+<meta property="og:description" content="목표 용량을 적으면 그 안에 맞춰 동영상을 다시 저장하는 도구">
+<meta property="og:url" content="https://pancoit.site/tools/video/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pancoit.site/og-default.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/gowun-dodum-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script>
+(function () { try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; } })();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/">PANCO<span>_</span>IT</a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/posts/">전체 글</a>
+      <a href="/tools/" class="active" aria-current="page">만든 도구</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <button type="button" class="theme-toggle" id="theme" aria-label="화면 테마 바꾸기"></button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a><span aria-hidden="true">›</span><a href="/tools/">만든 도구</a><span aria-hidden="true">›</span><span aria-current="page">동영상 용량 줄이기</span></nav>
+  <h1>동영상 용량 줄이기</h1>
+  <p class="lead">동영상 용량 줄이기 프로그램 만들기 연재에서 만든 도구입니다. 영상은 이 기기 안에서만 처리하고 서버로 보내지 않습니다.</p>
+
+  <div class="layout">
+    <section class="tool" aria-label="도구">
+      <h2 class="step"><b>1</b>영상 넣기</h2>
+      <div id="drop" class="vdrop">
+        <p>영상을 여기에 끌어다 놓거나 <label class="pick">파일 고르기<input id="file" type="file" accept="video/*,.mp4,.mov,.webm"></label></p>
+        <dl id="info" hidden>
+          <dt>길이</dt><dd id="i-dur"></dd><dt>해상도</dt><dd id="i-res"></dd>
+          <dt>프레임</dt><dd id="i-fps"></dd><dt>크기</dt><dd id="i-size"></dd><dt>소리</dt><dd id="i-audio"></dd>
+        </dl>
+      </div>
+
+      <div id="setup" hidden>
+        <h2 class="step"><b>2</b>목표 용량과 해상도</h2>
+        <p class="row2">
+          <button type="button" class="chip" data-mb="25">25MB 메일</button>
+          <input id="target" type="number" min="0" step="0.1" value="25" inputmode="decimal" aria-label="목표 용량(MB)"> MB
+        </p>
+        <p class="note">1MB = 1,000,000바이트로 계산합니다.</p>
+        <p class="row2" style="margin-top:12px">
+          <label>해상도 <select id="res"><option>원본</option><option>1080p</option><option>720p</option></select></label>
+          <label>프레임 <select id="fps"><option>원본</option><option value="30">30fps</option></select></label>
+        </p>
+        <p id="notice" class="notice" role="status"></p>
+        <p id="plan" class="plan"></p>
+        <h2 class="step"><b>3</b>줄이기</h2>
+        <button type="button" id="go" class="make" disabled>줄이기</button>
+      </div>
+
+      <div id="run" class="progress" hidden>
+        <progress id="bar" max="1" value="0"></progress>
+        <p id="left">준비 중</p>
+      </div>
+
+      <div id="done" class="done" hidden>
+        <p id="result"></p>
+        <p><b>같은 장면 비교</b> <input id="sec" type="range" min="0" max="1" step="0.1" value="0" aria-label="비교할 시각"> <span id="sec-label"></span></p>
+        <div class="pair"><figure><figcaption>원본</figcaption><div id="f-src"></div></figure>
+          <figure><figcaption>결과</figcaption><div id="f-out"></div></figure></div>
+        <a id="save" class="down">결과 파일 받기</a>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="box box--soft">
+        <h2>이 도구에 대해</h2>
+        <dl>
+          <dt>처리 위치</dt><dd>이 기기 안. 서버로 보내지 않음</dd>
+          <dt>넣는 영상</dt><dd>MP4, MOV, WebM(브라우저가 여는 것)</dd>
+          <dt>결과</dt><dd>MP4(H.264·AAC)</dd>
+          <dt>해상도</dt><dd>원본, 1080p, 720p</dd>
+          <dt>쓰는 것</dt><dd>WebCodecs, Mediabunny</dd>
+        </dl>
+      </div>
+      <div class="box">
+        <h2>만든 과정</h2>
+        <p>요구사항부터 시험까지 순서대로 적은 연재입니다.</p>
+        <a href="/category/%EB%8F%99%EC%98%81%EC%83%81%20%EB%8F%84%EA%B5%AC/">동영상 용량 줄이기 프로그램 만들기 전체 편 보기</a>
+      </div>
+    </aside>
+  </div>
+
+  <article class="doc">
+    <h2>쓰는 법</h2>
+    <ol>
+      <li>영상을 끌어다 놓거나 파일 고르기를 누릅니다. 길이, 해상도, 프레임, 크기가 나옵니다.</li>
+      <li>목표 용량을 적습니다. 메일 첨부라면 25MB 메일 단추를 누릅니다. 4K 영상은 해상도를 1080p나 720p로 낮추면 같은 용량에서 화질이 낫습니다.</li>
+      <li>줄이기를 누르고, 다 되면 같은 장면을 견줘 본 뒤 결과 파일 받기를 누릅니다.</li>
+    </ol>
+
+    <h2>알아 둘 것</h2>
+    <ul>
+      <li>줄이는 데 걸리는 시간은 영상 길이와 기기 성능에 따라 다릅니다. 제 노트북 크롬에서 4K 숲 영상을 25MB로 줄일 때 해상도에 따라 37~56초가 걸렸습니다.</li>
+      <li>결과가 목표보다 크면 비트레이트를 낮춰 두 번까지 다시 줄입니다.</li>
+      <li>목표 용량이 너무 작으면 줄이기 단추가 꺼지고 이유가 나옵니다.</li>
+    </ul>
+
+    <h2>파일 처리</h2>
+    <p>영상을 읽고 다시 저장하는 일은 모두 브라우저 안에서 합니다. 이 페이지에는 광고와 방문 통계 코드를 넣지 않았고, 영상 처리 라이브러리도 이 사이트에 두었습니다. 넣은 영상과 결과 파일은 어디에도 저장하지 않습니다.</p>
+
+    <h2>연재</h2>
+    <ol class="series">
+      <li><a href="/posts/js-video-size-tool-01-requirements/">요구사항 정리</a></li>
+      <li><a href="/posts/js-video-size-tool-02-design/">비트레이트 계산과 설계</a></li>
+      <li><a href="/posts/js-video-size-tool-03-architecture/">구성도와 동작 설계</a></li>
+      <li><a href="/posts/js-video-size-tool-04-info-plan/">영상 정보 읽기와 계산</a></li>
+      <li><a href="/posts/js-video-size-tool-05-compress/">Web Worker로 압축하고 목표 용량 맞추기</a></li>
+      <li><a href="/posts/js-video-size-tool-06-quality-time/">화질과 시간 시험</a></li>
+    </ol>
+    <p class="note">쓴 라이브러리와 글꼴의 라이선스는 <a href="licenses.txt">licenses.txt</a>에 있습니다.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <strong>PANCO_IT</strong>
+    <p>필요한 프로그램을 직접 만들고, 만든 과정을 적습니다.</p>
+    <nav aria-label="푸터 메뉴"><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a></nav>
+  </div>
+</footer>
+<script type="module" src="site.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

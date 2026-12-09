@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만든 도구 | PANCO_IT</title>
+<meta name="description" content="연재에서 직접 만든 도구 목록입니다. 파일은 모두 브라우저 안에서만 처리합니다.">
+<link rel="canonical" href="https://pancoit.site/tools/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="video/app.css">
+<script>
+(function () { try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; } })();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/">PANCO<span>_</span>IT</a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/posts/">전체 글</a>
+      <a href="/tools/" class="active" aria-current="page">만든 도구</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <button type="button" class="theme-toggle" id="theme" aria-label="화면 테마 바꾸기"></button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a><span aria-hidden="true">›</span><span aria-current="page">만든 도구</span></nav>
+  <h1>만든 도구</h1>
+  <p class="lead">연재에서 직접 만든 도구입니다. 넣은 파일은 이 기기 안에서만 처리하고 서버로 보내지 않습니다.</p>
+  <div class="layout">
+    <div class="box">
+      <h2><a href="/tools/pdf/">PDF와 사진 합치기</a></h2>
+      <p>PDF와 휴대폰 사진을 순서대로 합치고 5·10·20MB 이하로 맞춥니다. 파이썬 코드를 브라우저에서 돌립니다.</p>
+      <a href="/category/PDF%20%EB%8F%84%EA%B5%AC/">만든 과정 보기</a>
+    </div>
+    <div class="box">
+      <h2><a href="/tools/video/">동영상 용량 줄이기</a></h2>
+      <p>목표 용량을 적으면 그 안에 맞춰 동영상을 다시 저장합니다. 4K 영상은 1080p나 720p로 낮출 수 있습니다.</p>
+      <a href="/category/%EB%8F%99%EC%98%81%EC%83%81%20%EB%8F%84%EA%B5%AC/">만든 과정 보기</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <strong>PANCO_IT</strong>
+    <p>필요한 프로그램을 직접 만들고, 만든 과정을 적습니다.</p>
+    <nav aria-label="푸터 메뉴"><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a></nav>
+  </div>
+</footer>
+<script type="module" src="video/site.js"></script>
+</body>
+</html>

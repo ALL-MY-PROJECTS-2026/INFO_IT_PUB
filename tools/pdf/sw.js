@@ -1,6 +1,6 @@
 // scripts/build-tool-pdf.mjs 가 만든 파일. 직접 고치지 않는다.
 // 이 폴더(/tools/pdf/) 안의 도구 파일만 저장한다. 사이트의 다른 글에는 관여하지 않는다.
-const CACHE = 'pdf-tool-0e89b8b131d3';
+const CACHE = 'pdf-tool-a2e001bf0297';
 const FILES = [
  "./",
  "app.css",
