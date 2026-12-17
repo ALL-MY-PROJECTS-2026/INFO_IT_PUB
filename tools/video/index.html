@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>동영상 용량 줄이기 (동영상 도구) | PANCO_IT</title>
-<meta name="description" content="메일·메신저 첨부 용량에 맞춰 동영상 용량을 줄이는 도구입니다. 영상은 브라우저 안에서만 처리하고 서버로 보내지 않습니다.">
+<title>동영상 용량 줄이기, 메일 첨부 25MB에 맞추기 | PANCO_IT</title>
+<meta name="description" content="목표 용량을 적으면 그 아래로 동영상을 다시 저장합니다. 설치 없이 브라우저에서 쓰고, 영상은 서버로 보내지 않습니다.">
 <link rel="canonical" href="https://pancoit.site/tools/video/">
-<meta property="og:title" content="동영상 용량 줄이기 (동영상 도구)">
+<meta property="og:title" content="동영상 용량 줄이기, 메일 첨부 25MB에 맞추기">
 <meta property="og:description" content="목표 용량을 적으면 그 안에 맞춰 동영상을 다시 저장하는 도구">
 <meta property="og:url" content="https://pancoit.site/tools/video/">
 <meta property="og:type" content="website">
@@ -37,7 +37,7 @@
 <main class="container">
   <nav class="crumbs" aria-label="현재 위치"><a href="/">홈</a><span aria-hidden="true">›</span><a href="/tools/">만든 도구</a><span aria-hidden="true">›</span><span aria-current="page">동영상 용량 줄이기</span></nav>
   <h1>동영상 용량 줄이기</h1>
-  <p class="lead">동영상 용량 줄이기 프로그램 만들기 연재에서 만든 도구입니다. 영상은 이 기기 안에서만 처리하고 서버로 보내지 않습니다.</p>
+  <p class="lead">목표 용량을 적으면 그 아래로 동영상을 다시 저장합니다. 설치 없이 브라우저에서 쓰고, 영상은 서버로 보내지 않습니다.</p>
 
   <div class="layout">
     <section class="tool" aria-label="도구">
@@ -95,7 +95,7 @@
       <div class="box">
         <h2>만든 과정</h2>
         <p>요구사항부터 시험까지 순서대로 적은 연재입니다.</p>
-        <a href="/category/%EB%8F%99%EC%98%81%EC%83%81%20%EB%8F%84%EA%B5%AC/">동영상 용량 줄이기 프로그램 만들기 전체 편 보기</a>
+        <a href="/category/%EB%8F%99%EC%98%81%EC%83%81%20%EB%8F%84%EA%B5%AC/">동영상 도구 글 전체 보기</a>
       </div>
     </aside>
   </div>
@@ -108,24 +108,42 @@
       <li>줄이기를 누르고, 다 되면 같은 장면을 견줘 본 뒤 결과 파일 받기를 누릅니다.</li>
     </ol>
 
-    <h2>알아 둘 것</h2>
-    <ul>
-      <li>줄이는 데 걸리는 시간은 영상 길이와 기기 성능에 따라 다릅니다. 제 노트북 크롬에서 4K 숲 영상을 25MB로 줄일 때 해상도에 따라 37~56초가 걸렸습니다.</li>
-      <li>결과가 목표보다 크면 비트레이트를 낮춰 두 번까지 다시 줄입니다.</li>
-      <li>목표 용량이 너무 작으면 줄이기 단추가 꺼지고 이유가 나옵니다.</li>
-    </ul>
+    <h2>4K 1분 영상 186.0MB를 25MB로 줄인 결과</h2>
+    <p>물살과 나뭇잎이 계속 움직이는 숲 영상입니다. 목표는 25MB로 두고 해상도만 바꿨습니다. 2026년 12월 5일 노트북 크롬 158에서 잰 값이고, 크롬 버전이 바뀌면 크기와 시간이 달라질 수 있습니다.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>해상도</th><th>나온 크기</th><th>원본과 닮은 정도</th><th>걸린 시간</th></tr></thead>
+      <tbody>
+        <tr><td>원본(4K)</td><td>23.8MB</td><td>0.717</td><td>56.3초</td></tr>
+        <tr><td>1080p</td><td>22.4MB</td><td>0.794</td><td>55.0초</td></tr>
+        <tr><td>720p</td><td>21.0MB</td><td>0.814</td><td>37.1초</td></tr>
+      </tbody>
+    </table></div>
+    <p>닮은 정도는 SSIM이라는 값으로, 1이면 원본과 같은 화면입니다. 이 영상은 해상도를 낮춘 쪽이 원본에 더 가까웠습니다. 움직임이 적은 바다 영상에서는 720p보다 1080p가 높았습니다. 다른 조건은 <a href="/posts/js-video-size-tool-06-quality-time/">화질·시간 비교 글</a>에 있습니다.</p>
+
+    <h2>막힐 때</h2>
+    <dl class="faq">
+      <dt>줄이기 단추가 눌리지 않을 때</dt>
+      <dd>원본이 이미 목표보다 작거나, 목표 용량이 영상 길이에 비해 너무 작은 경우입니다. 단추 위에 이유가 나옵니다. 너무 작다고 나오면 목표 용량을 키워 주세요.</dd>
+      <dt>오래 걸릴 때</dt>
+      <dd>60fps 영상은 프레임을 30fps로 바꿔 보세요. 48초짜리 4K 60fps 영상을 1080p 25MB로 줄일 때 60fps 그대로는 295.1초, 30fps로는 53.9초가 걸렸습니다.</dd>
+      <dt>결과가 목표보다 클 때</dt>
+      <dd>비트레이트를 낮춰 두 번까지 자동으로 다시 줄입니다. 그래도 크면 해상도를 낮추거나 목표를 조금 키워 주세요.</dd>
+      <dt>영상을 열 수 없다고 나올 때</dt>
+      <dd>이 도구는 브라우저가 읽을 수 있는 영상만 줄입니다. 다른 브라우저에서 열어 보거나 영상을 MP4로 바꿔 넣어 주세요.</dd>
+    </dl>
 
     <h2>파일 처리</h2>
     <p>영상을 읽고 다시 저장하는 일은 모두 브라우저 안에서 합니다. 이 페이지에는 광고와 방문 통계 코드를 넣지 않았고, 영상 처리 라이브러리도 이 사이트에 두었습니다. 넣은 영상과 결과 파일은 어디에도 저장하지 않습니다.</p>
 
-    <h2>연재</h2>
+    <h2>만든 과정</h2>
     <ol class="series">
-      <li><a href="/posts/js-video-size-tool-01-requirements/">요구사항 정리</a></li>
-      <li><a href="/posts/js-video-size-tool-02-design/">비트레이트 계산과 설계</a></li>
-      <li><a href="/posts/js-video-size-tool-03-architecture/">구성도와 동작 설계</a></li>
-      <li><a href="/posts/js-video-size-tool-04-info-plan/">영상 정보 읽기와 계산</a></li>
-      <li><a href="/posts/js-video-size-tool-05-compress/">Web Worker로 압축하고 목표 용량 맞추기</a></li>
-      <li><a href="/posts/js-video-size-tool-06-quality-time/">화질과 시간 시험</a></li>
+      <li><a href="/posts/js-video-size-tool-01-requirements/">Gmail 25MB·카카오톡 300MB, 동영상 첨부 제한과 줄이는 방법</a></li>
+      <li><a href="/posts/js-video-size-tool-02-design/">동영상을 25MB에 맞추는 비트레이트 계산법</a></li>
+      <li><a href="/posts/js-video-size-tool-03-architecture/">시퀀스 다이어그램과 데이터 흐름도로 동영상 압축 설계하기</a></li>
+      <li><a href="/posts/js-video-size-tool-04-info-plan/">자바스크립트로 동영상 길이·해상도·프레임 읽기</a></li>
+      <li><a href="/posts/js-video-size-tool-05-compress/">브라우저에서 동영상 압축하고 10MB 아래로 맞추기</a></li>
+      <li><a href="/posts/js-video-size-tool-06-quality-time/">4K 영상을 25MB로 줄일 때 1080p와 720p 화질·시간 비교</a></li>
+      <li><a href="/posts/js-video-size-tool-07-site/">GitHub Pages에 동영상 압축 도구 올리고 요청 기록 확인하기</a></li>
     </ol>
     <p class="note">쓴 라이브러리와 글꼴의 라이선스는 <a href="licenses.txt">licenses.txt</a>에 있습니다.</p>
   </article>

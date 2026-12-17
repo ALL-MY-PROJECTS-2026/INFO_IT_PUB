@@ -112,6 +112,14 @@ select { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding
 .doc li { margin-bottom: 6px; }
 .doc p { margin: 0; }
 .doc .note { margin-top: 22px; }
+.table-scroll { overflow-x: auto; margin: 14px 0; }
+.doc table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.doc th, .doc td { border-bottom: 1px solid var(--border); padding: 9px 12px 9px 0; text-align: left; vertical-align: top; }
+.doc th { color: var(--text-muted); font-weight: 400; white-space: nowrap; }
+.doc thead th { border-bottom: 2px solid var(--border); }
+.faq { margin: 0; }
+.faq dt { font-weight: 700; margin-top: 14px; }
+.faq dd { margin: 4px 0 0; }
 
 .site-footer { border-top: 1px solid var(--border); margin-top: 72px; padding: 36px 0; color: var(--text-muted); font-size: 15px; }
 .site-footer p { margin: 6px 0 12px; }
@@ -165,3 +173,5 @@ progress { width: 100%; height: 18px; accent-color: var(--accent); }
 #sec { width: 100%; max-width: 360px; vertical-align: middle; accent-color: var(--accent); }
 a.down { text-decoration: none; margin-top: 14px; }
 @media (max-width: 560px) { .done .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .vdrop { padding: 16px 12px; } }
+/* 도구 목록 페이지의 상자 너비를 같게 */
+.layout > .box { flex: 1 1 320px; }
