@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 const items = [];               // {file, bytes, kind, pages, bad}
 let readySec = null;
 const t0 = performance.now();
-const mb = (n) => n < 1048576 ? Math.max(1, Math.round(n / 1024)) + 'KB' : (n / 1048576).toFixed(1) + 'MB';
+const mb = (n) => n < 1_000_000 ? Math.max(1, Math.round(n / 1000)) + 'KB' : (n / 1_000_000).toFixed(1) + 'MB';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SVG = (d, w = 16) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const UP = SVG('<path d="M6 15l6-6 6 6"/>'), DOWN = SVG('<path d="M6 9l6 6 6-6"/>');

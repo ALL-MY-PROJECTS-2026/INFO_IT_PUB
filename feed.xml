@@ -7,6 +7,13 @@
     <language>ko</language>
     <atom:link href="https://pancoit.site/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>1MB는 몇 KB, 200KB 제한에 맞출 때 탐색기 숫자 읽는 법</title>
+      <link>https://pancoit.site/posts/file-size-1mb-kb</link>
+      <guid isPermaLink="true">https://pancoit.site/posts/file-size-1mb-kb</guid>
+      <pubDate>Tue, 22 Dec 2026 11:42:00 GMT</pubDate>
+      <description>200,000바이트 파일은 윈도우 탐색기에 195KB로 나옵니다. 시험 파일 13개로 탐색기 표시와 실제 바이트를 비교하고, 200KB·10MB 제한에 맞출 때 볼 숫자를 정리했습니다.</description>
+    </item>
+    <item>
       <title>사진 200KB 이하로 줄이기, 그림판과 무료 사이트로 해 본 결과 (사진 도구 1편)</title>
       <link>https://pancoit.site/posts/js-photo-size-tool-01-requirements</link>
       <guid isPermaLink="true">https://pancoit.site/posts/js-photo-size-tool-01-requirements</guid>

@@ -49,7 +49,7 @@ def 사진_pdf(files, out, quality=75, scale=1.0, images=None):
 
 
 def 용량_맞추기(files, out, limit_mb, 최소_크기=0.2):
-    limit = limit_mb * 1024 * 1024
+    limit = limit_mb * 1_000_000  # 1MB = 1,000,000바이트로 센다(1,048,576으로 세면 0.48MB 넘게 나올 수 있다)
     images = _사진_열기(files)
     quality, scale = 85, 1.0
     while True:
@@ -98,10 +98,10 @@ def 섞어_합치기(files, out, quality=None, scale=1.0):
 
 
 def 전체_용량_맞추기(files, out, limit_mb, 최소_크기=0.2, 알림=print):
-    limit = limit_mb * 1024 * 1024
+    limit = limit_mb * 1_000_000  # 1MB = 1,000,000바이트로 센다(1,048,576으로 세면 0.48MB 넘게 나올 수 있다)
     섞어_합치기(files, out)
     size = Path(out).stat().st_size
-    알림(f"그대로 합침: {size / 1024 / 1024:.1f}MB")
+    알림(f"그대로 합침: {size / 1_000_000:.1f}MB")
     if size <= limit:
         return size
 
@@ -115,7 +115,7 @@ def 전체_용량_맞추기(files, out, limit_mb, 최소_크기=0.2, 알림=prin
             img.replace(im, quality=quality)
         writer.write(out)
         size = Path(out).stat().st_size
-        알림(f"화질 {quality}, 크기 {scale:.0%}: {size / 1024 / 1024:.1f}MB")
+        알림(f"화질 {quality}, 크기 {scale:.0%}: {size / 1_000_000:.1f}MB")
         if size <= limit:
             return size
         # 파일 크기는 그림의 가로×세로에 거의 비례하므로, 목표의 90%가 되도록 한 번에 줄인다
