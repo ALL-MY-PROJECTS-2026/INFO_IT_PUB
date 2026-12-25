@@ -7,6 +7,13 @@
     <language>ko</language>
     <atom:link href="https://pancoit.site/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>압축해도 용량이 그대로일 때, 사진·PDF·엑셀 ZIP 결과</title>
+      <link>https://pancoit.site/posts/zip-size-not-smaller</link>
+      <guid isPermaLink="true">https://pancoit.site/posts/zip-size-not-smaller</guid>
+      <pubDate>Fri, 25 Dec 2026 19:42:00 GMT</pubDate>
+      <description>휴대폰 사진 4장은 ZIP으로 묶어도 2.2%만 줄었고 CSV는 76.3% 줄었습니다. 사진·PDF·엑셀·동영상을 윈도우 11에서 ZIP과 7z로 압축한 결과와 용량을 줄이는 순서를 정리했습니다.</description>
+    </item>
+    <item>
       <title>1MB는 몇 KB, 200KB 제한에 맞출 때 탐색기 숫자 읽는 법</title>
       <link>https://pancoit.site/posts/file-size-1mb-kb</link>
       <guid isPermaLink="true">https://pancoit.site/posts/file-size-1mb-kb</guid>
