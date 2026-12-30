@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+    <!-- 친근한 웹폰트: Do Hyeon(제목) · Gowun Dodum(본문) — 렌더 비차단 로드
+         (한글은 Google 의 unicode-range 서브셋이 효율적이라 유지하고, CSS 만 비차단으로) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap"
+      />
+    </noscript>
+    <meta name="naver-site-verification" content="55ea6272593a6f382821e6df3932406d6ad42d7b" />
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Z15X9WDPP7');(function(){function l(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Z15X9WDPP7';document.head.appendChild(s);}if('requestIdleCallback'in window){requestIdleCallback(l,{timeout:4000});}else{window.addEventListener('load',function(){setTimeout(l,1500);});}})();</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8566399635146227" crossorigin="anonymous"></script>
+    <link rel="alternate" type="application/rss+xml" title="PANCO_IT RSS" href="https://pancoit.site/feed.xml" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PANCO_IT","url":"https://pancoit.site/","logo":"https://pancoit.site/og-default.png"}</script>
+    <title>엑셀 용량 줄이기, 빈 행 서식과 사진이 차지하는 크기 — PANCO_IT</title>
+    <meta name="description" content="내용은 500행인데 2.7MB이던 엑셀 파일이 빈 행을 삭제하자 33KB가 됐습니다. 빈 행 서식, 사진, 피벗 테이블이 차지하는 크기를 엑셀 2021로 재고 그림 압축과 xlsb 저장 결과를 정리했습니다." />
+    <link rel="canonical" href="https://pancoit.site/posts/excel-file-size-rows-photos/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PANCO_IT" />
+    <meta property="og:title" content="엑셀 용량 줄이기, 빈 행 서식과 사진이 차지하는 크기 — PANCO_IT" />
+    <meta property="og:description" content="내용은 500행인데 2.7MB이던 엑셀 파일이 빈 행을 삭제하자 33KB가 됐습니다. 빈 행 서식, 사진, 피벗 테이블이 차지하는 크기를 엑셀 2021로 재고 그림 압축과 xlsb 저장 결과를 정리했습니다." />
+    <meta property="og:url" content="https://pancoit.site/posts/excel-file-size-rows-photos/" />
+    <meta property="og:image" content="https://pancoit.site/uploads/xlsize-01.png" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="article:published_time" content="2026-12-30T09:27" />
+    <meta property="article:modified_time" content="2026-12-30T09:27" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="엑셀 용량 줄이기, 빈 행 서식과 사진이 차지하는 크기 — PANCO_IT" />
+    <meta name="twitter:description" content="내용은 500행인데 2.7MB이던 엑셀 파일이 빈 행을 삭제하자 33KB가 됐습니다. 빈 행 서식, 사진, 피벗 테이블이 차지하는 크기를 엑셀 2021로 재고 그림 압축과 xlsb 저장 결과를 정리했습니다." />
+    <meta name="twitter:image" content="https://pancoit.site/uploads/xlsize-01.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"엑셀 용량 줄이기, 빈 행 서식과 사진이 차지하는 크기","description":"내용은 500행인데 2.7MB이던 엑셀 파일이 빈 행을 삭제하자 33KB가 됐습니다. 빈 행 서식, 사진, 피벗 테이블이 차지하는 크기를 엑셀 2021로 재고 그림 압축과 xlsb 저장 결과를 정리했습니다.","image":"https://pancoit.site/uploads/xlsize-01.png","author":{"@type":"Person","name":"PANCO_IT"},"publisher":{"@type":"Organization","name":"PANCO_IT"},"datePublished":"2026-12-30T09:27","dateModified":"2026-12-30T09:27","mainEntityOfPage":{"@type":"WebPage","@id":"https://pancoit.site/posts/excel-file-size-rows-photos/"},"keywords":"엑셀, 파일 용량, 그림 압축, xlsb, 피벗 테이블"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://pancoit.site/"},{"@type":"ListItem","position":2,"name":"파일 용량","item":"https://pancoit.site/category/%ED%8C%8C%EC%9D%BC%20%EC%9A%A9%EB%9F%89/"},{"@type":"ListItem","position":3,"name":"엑셀 용량 줄이기, 빈 행 서식과 사진이 차지하는 크기","item":"https://pancoit.site/posts/excel-file-size-rows-photos/"}]}</script>
+    <!-- FOUC 방지: 기본은 라이트 모드, 사용자가 토글로 바꾼 경우만 그 값 사용 -->
+    <script>
+      (function () {
+        try {
+          document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DiUCXwP1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-BCrAd34n.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CoohVUC5.css">
+  </head>
+  <body>
+    <div id="root"><a class="skip-link" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="container site-header__inner"><a class="brand" href="/">PANCO<span>_</span>IT</a><nav class="nav" aria-label="주요 메뉴"><a href="/">홈</a><a aria-current="page" class="active" href="/posts/">전체 글</a><a href="/tools/">만든 도구</a><a href="/about/">소개</a><a href="/contact/">문의</a><button class="theme-toggle" aria-label="화면 테마: 라이트 — 누르면 보호" title="테마: 라이트 → 보호"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg></button></nav></div></header><main id="main" class="container"><div class="reading-progress" style="width:0%" aria-hidden="true"></div><div class="post-layout"><article><nav class="breadcrumbs" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/category/%ED%8C%8C%EC%9D%BC%20%EC%9A%A9%EB%9F%89/">파일 용량</a></li><li><span aria-current="page">엑셀 용량 줄이기, 빈 행 서식과 사진이 차지하는 크기</span></li></ol></nav><header class="post-header"><a class="tag" href="/category/%ED%8C%8C%EC%9D%BC%20%EC%9A%A9%EB%9F%89/">파일 용량</a><h1 style="margin-top:0.75rem">엑셀 용량 줄이기, 빈 행 서식과 사진이 차지하는 크기</h1><div class="post-header__meta"><span>PANCO_IT</span><time dateTime="2026-12-30T09:27">2026년 12월 30일 09:27</time></div><div class="tag-row" style="margin-top:1rem"><span class="tag">#<!-- -->엑셀</span><span class="tag">#<!-- -->파일 용량</span><span class="tag">#<!-- -->그림 압축</span><span class="tag">#<!-- -->xlsb</span><span class="tag">#<!-- -->피벗 테이블</span></div></header><div id="article-body" class="prose" style="margin-top:2rem"><p>500행짜리 비품 대장이 2,699,642바이트로 저장됐습니다. 내용은 500행이 전부인데 테두리가 100,000행까지 그어져 있었기 때문입니다. 아래쪽 빈 행을 삭제하고 저장하니 32,922바이트가 됐습니다(엑셀 2021, 12월 30일 기준).</p>
+<p>사진을 넣은 파일은 빈 행을 지워도 그대로입니다. 11,676,351바이트였던 파일이 그림 압축 뒤 134,494바이트로 줄었습니다. 그래서 무엇이 자리를 차지하는지부터 보고 방법을 골라야 합니다.</p>
+<h2 id="무엇이-큰지-확인하기"><a href="#무엇이-큰지-확인하기">무엇이 큰지 확인하기</a></h2>
+<p>xlsx는 여러 파일을 ZIP으로 묶은 형식입니다. 원본은 두고 복사본의 확장자를 <code>.xlsx</code>에서 <code>.zip</code>으로 바꾸면 탐색기에서 안을 볼 수 있습니다. <code>xl</code> 폴더에서 어느 쪽이 큰지 봅니다.</p>
+<table><thead><tr><th>큰 항목</th><th>원인</th><th>줄이는 방법</th></tr></thead><tbody><tr><td><code>xl\worksheets</code> 안의 sheet 파일</td><td>행이 많거나 빈 행에 서식이 남음</td><td>빈 행 삭제, xlsb로 저장</td></tr><tr><td><code>xl\media</code></td><td>사진</td><td>그림 압축</td></tr><tr><td><code>xl\pivotCache</code></td><td>피벗 테이블이 따로 보관하는 원본 데이터</td><td>원본 데이터 저장 끄기</td></tr></tbody></table>
+<p>시트가 여러 장이면 sheet1, sheet2처럼 번호로 나옵니다. 번호가 화면의 탭 순서와 다를 수 있으니 시트 이름은 엑셀에서 확인합니다.</p>
+<h2 id="빈-행에-남은-테두리"><a href="#빈-행에-남은-테두리">빈 행에 남은 테두리</a></h2>
+<p>Ctrl+End를 누르면 엑셀이 마지막이라고 여기는 칸으로 이동합니다. 내용은 501행에서 끝나는데 H100000으로 내려갔습니다.</p>
+<p><img alt="엑셀 99984행부터 100005행까지 화면. A열부터 H열까지 100000행에 빈 테두리가 그어져 있고 이름 상자에 H100000이 보인다" src="/uploads/xlsize-01.png" loading="lazy"/></p>
+<p>셀 테두리나 채우기 색도 행마다 저장됩니다. 비어 있는 행을 Delete 키로 지우면 내용만 지워지고 서식은 남습니다. 행 자체를 삭제해야 줄어듭니다.</p>
+<table><thead><tr><th>저장한 상태</th><th>크기(바이트)</th></tr></thead><tbody><tr><td>500행, 테두리도 500행까지</td><td>32,916</td></tr><tr><td>500행, 테두리는 100,000행까지</td><td>2,699,642</td></tr><tr><td>502행 아래 내용만 지움</td><td>2,699,642</td></tr><tr><td>502행 아래 행을 삭제</td><td>32,922</td></tr><tr><td>500행, A~H열 전체에 테두리</td><td>31,764</td></tr></tbody></table>
+<p>순서는 이렇습니다.</p>
+<ol>
+<li>내용이 끝난 바로 다음 행의 번호를 누릅니다.</li>
+<li>Ctrl+Shift+↓를 눌러 맨 아래까지 선택합니다.</li>
+<li>선택한 행 번호에서 오른쪽 단추를 눌러 <strong>삭제</strong>를 고릅니다.</li>
+<li>저장한 뒤 Ctrl+End를 다시 눌러 마지막 칸이 올라왔는지 봅니다.</li>
+</ol>
+<p>행을 지우기 전에 아래쪽에 따로 적어 둔 메모나 합계가 없는지 확인해야 합니다. 앞으로 줄을 계속 추가할 표라면 열 머리글을 눌러 열 전체에 테두리를 긋는 방법도 있습니다. 열 단위로 저장되어 크기가 거의 늘지 않았습니다.</p>
+<h2 id="사진이-들어-있는-파일"><a href="#사진이-들어-있는-파일">사진이 들어 있는 파일</a></h2>
+<p>휴대폰 사진 4장, 11,665,666바이트를 폭 6cm로 줄여 넣었습니다. 엑셀 기본 설정에서는 저장할 때 화면에 놓인 크기에 맞춰 사진을 줄여 546,748바이트가 됐습니다.</p>
+<p>파일 &gt; 옵션 &gt; 고급의 <strong>파일의 이미지 압축 안 함</strong>이 켜진 문서에서는 같은 사진이 원본 그대로 들어가 11,676,351바이트였습니다. 이미 들어간 사진은 이 설정을 끄고 다시 저장해도 줄지 않았습니다. 사진을 하나 누르고 그림 서식 &gt; 그림 압축을 열어 직접 줄여야 합니다.</p>
+<p><img alt="엑셀 그림 압축 창. 이 그림에만 적용과 잘려진 그림 영역 삭제가 체크되어 있고, 해상도는 고화질, HD 330ppi, 인쇄 220ppi, 웹 150ppi, 전자 메일 96ppi, 기본 해상도 사용 중 웹 150ppi가 선택되어 있다" src="/uploads/xlsize-02.png" loading="lazy"/></p>
+<p><strong>이 그림에만 적용</strong>을 끄면 파일 안의 다른 사진도 함께 줄어듭니다. 저는 사진 4장을 모두 선택하고 웹(150ppi)으로 압축했습니다.</p>
+<table><thead><tr><th>사진 4장이 든 파일</th><th>크기(바이트)</th></tr></thead><tbody><tr><td>이미지 압축 안 함</td><td>11,676,351</td></tr><tr><td>기본 설정으로 저장</td><td>546,748</td></tr><tr><td>그림 압축, 웹(150ppi)</td><td>134,494</td></tr></tbody></table>
+<p><img alt="거리 사진의 가로등 부분을 네 배로 키워 나란히 놓은 모습. 왼쪽 원본은 나뭇잎과 가로등이 또렷하고 오른쪽 150ppi는 흐리다" src="/uploads/xlsize-03.jpg" loading="lazy"/></p>
+<p>왼쪽이 원본, 오른쪽이 150ppi로 압축한 사진을 같은 크기로 키운 것입니다. 3060×4080이던 사진이 354×473가 됐습니다. 시트에 놓인 크기로 볼 때는 괜찮지만 나중에 사진을 키우면 흐립니다. 압축하고 저장한 뒤에는 되돌릴 수 없으니 원본 파일을 남겨 두고 복사본에서 줄입니다.</p>
+<p>같은 사진을 복사해 10장을 놓아도 파일에는 한 장만 들어갔습니다. 사진 1장일 때 213,605바이트, 10장일 때 214,087바이트였습니다.</p>
+<h2 id="행이-많은-표와-피벗-테이블"><a href="#행이-많은-표와-피벗-테이블">행이 많은 표와 피벗 테이블</a></h2>
+<p>100,000행이 모두 필요한 표라면 지울 행이 없습니다. 이때는 저장 형식을 바꿉니다. 파일 &gt; 다른 이름으로 저장에서 **Excel 바이너리 통합 문서(*.xlsb)**를 고르면 4,429,921바이트가 2,406,258바이트로 45.7% 줄었습니다.</p>
+<p>xlsb는 엑셀에서는 똑같이 열리지만 다른 프로그램이나 업로드 사이트에서 받지 않는 경우가 있습니다. 남에게 보낼 파일이라면 xlsx로 두는 편이 안전합니다.</p>
+<p>피벗 테이블은 원본 표와 별도로 데이터를 한 벌 더 보관합니다. 같은 100,000행 표에 피벗 테이블 하나를 만들자 6,390,626바이트가 됐습니다. 피벗 테이블 옵션 &gt; 데이터에서 <strong>파일에 원본 데이터 저장</strong>을 끄고 저장하면 4,433,585바이트입니다.</p>
+<p>이 설정을 끄면 파일을 다시 열었을 때 피벗을 새로 고쳐야 항목을 바꿀 수 있습니다. 같은 탭의 <strong>파일을 열 때 데이터 새로 고침</strong>을 함께 켜 둡니다. 원본 표가 다른 파일에 있다면 그 파일이 없을 때 새로 고칠 수 없으니 끄지 않습니다.</p>
+<h2 id="zip으로-묶어도-줄지-않는-이유"><a href="#zip으로-묶어도-줄지-않는-이유">ZIP으로 묶어도 줄지 않는 이유</a></h2>
+<p>xlsx는 저장할 때 이미 압축됩니다. 100,000행 표도 안에 든 시트는 27,842,093바이트인데 4,421,380바이트로 압축되어 있었습니다. <a href="/posts/zip-size-not-smaller/">ZIP으로 다시 묶은 결과</a>에서도 엑셀 파일은 6.8%만 줄었습니다. 메일 첨부 제한에 걸렸다면 ZIP보다 빈 행과 사진을 먼저 정리합니다.</p>
+<p>그림 압축과 저장 형식은 <a href="https://support.microsoft.com/en-us/excel/reduce-the-file-size-of-your-excel-spreadsheets" target="_blank" rel="noopener noreferrer">마이크로소프트의 엑셀 파일 크기 줄이기 안내</a>에도 나와 있습니다.</p></div><div style="margin-top:3rem;padding:1.4rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface)"><strong>PANCO_IT</strong><p class="muted" style="margin-top:0.35rem">필요한 프로그램을 직접 만들고 그 과정을 적습니다</p></div><nav class="post-nav" aria-label="이전 글 다음 글"><a class="post-nav__item" href="/posts/zip-size-not-smaller/"><span class="post-nav__label">이전 글</span><span class="post-nav__title">압축해도 용량이 그대로일 때, 사진·PDF·엑셀 ZIP 결과</span></a><span></span></nav></article></div><section><div class="section-title"><h2>관련 글</h2></div><div class="bento"><a class="post-card " href="/posts/zip-size-not-smaller/"><span class="tag" style="align-self:flex-start">파일 용량</span><h3 style="margin-top:0.75rem">압축해도 용량이 그대로일 때, 사진·PDF·엑셀 ZIP 결과</h3><p>휴대폰 사진 4장은 ZIP으로 묶어도 2.2%만 줄었고 CSV는 76.3% 줄었습니다. 사진·PDF·엑셀·동영상을 윈도우 11에서 ZIP과 7z로 압축한 결과와 용량을 줄이는 순서를 정리했습니다.</p><div class="post-card__meta"><time dateTime="2026-12-25T19:42">2026년 12월 25일 19:42</time><span>· <!-- -->파일 용량, 압축, ZIP</span></div></a><a class="post-card " href="/posts/js-photo-size-tool-01-requirements/"><span class="tag" style="align-self:flex-start">사진 도구</span><h3 style="margin-top:0.75rem">사진 200KB 이하로 줄이기, 그림판과 무료 사이트로 해 본 결과 (사진 도구 1편)</h3><p>한국어능력시험 200kb 사진 조건을 원문에서 찾고, 그림판·무료 압축 사이트로 2MB 휴대폰 사진을 줄여 본 결과와 KB 계산 기준 차이를 바탕으로 요구사항 정의서와 유스케이스를 정리했습니다.</p><div class="post-card__meta"><time dateTime="2026-12-14T17:14">2026년 12월 14일 17:14</time><span>· <!-- -->사진 용량 줄이기, 사진 압축, 자바스크립트</span></div></a><a class="post-card " href="/posts/file-size-1mb-kb/"><span class="tag" style="align-self:flex-start">파일 용량</span><h3 style="margin-top:0.75rem">1MB는 몇 KB, 200KB 제한에 맞출 때 탐색기 숫자 읽는 법</h3><p>200,000바이트 파일은 윈도우 탐색기에 195KB로 나옵니다. 시험 파일 13개로 탐색기 표시와 실제 바이트를 비교하고, 200KB·10MB 제한에 맞출 때 볼 숫자를 정리했습니다.</p><div class="post-card__meta"><time dateTime="2026-12-22T11:42">2026년 12월 22일 11:42</time><span>· <!-- -->파일 용량, 1MB, KB</span></div></a><a class="post-card " href="/posts/js-video-size-tool-07-site/"><span class="tag" style="align-self:flex-start">동영상 도구</span><h3 style="margin-top:0.75rem">GitHub Pages에 동영상 압축 도구 올리고 요청 기록 확인하기 (동영상 도구 7편)</h3><p>동영상 용량 줄이기 도구를 pancoit.site/tools/video/에 올렸습니다. 배포 다이어그램, 옮긴 파일 크기, 영상을 넣은 뒤 요청 0건 기록, PC 폭과 휴대폰 폭에서 6편과 같은 바이트가 나온 시험을 적었습니다.</p><div class="post-card__meta"><time dateTime="2026-12-09T10:26">2026년 12월 9일 10:26</time><span>· <!-- -->동영상 용량 줄이기, GitHub Pages, 배포 다이어그램</span></div></a><a class="post-card " href="/posts/js-video-size-tool-01-requirements/"><span class="tag" style="align-self:flex-start">동영상 도구</span><h3 style="margin-top:0.75rem">Gmail 25MB·카카오톡 300MB, 동영상 첨부 제한과 줄이는 방법 (동영상 도구 1편)</h3><p>Gmail 25MB·카카오톡 300MB 제한을 원문에서 찾고, 무료 압축 사이트로 4K 1분 영상을 24MB로 줄여 본 결과와 MB 계산 기준 차이를 바탕으로 요구사항 정의서와 유스케이스를 정리했습니다.</p><div class="post-card__meta"><time dateTime="2026-11-30T23:27">2026년 11월 30일 23:27</time><span>· <!-- -->동영상 용량 줄이기, 동영상 압축, 자바스크립트</span></div></a><a class="post-card " href="/posts/js-video-size-tool-06-quality-time/"><span class="tag" style="align-self:flex-start">동영상 도구</span><h3 style="margin-top:0.75rem">4K 영상을 25MB로 줄일 때 1080p와 720p 화질·시간 비교 (동영상 도구 6편)</h3><p>만든 도구로 숲개울·바다 일몰 영상을 해상도·프레임·목표 용량을 바꿔 줄이고 결과 크기와 SSIM, 걸린 시간을 비교했습니다. 4K를 720p로 줄이면 4K 그대로보다 세 배 넘게 느리던 문제는 캔버스에 한 번만 그려 줄이도록 고쳐 160.7초에서 37.1초가 됐습니다.</p><div class="post-card__meta"><time dateTime="2026-12-07T19:47">2026년 12월 7일 19:47</time><span>· <!-- -->동영상 용량 줄이기, 동영상 화질, SSIM</span></div></a></div></section></main><footer class="site-footer"><div class="container"><strong>PANCO_IT</strong><p class="muted" style="margin-top:0.4rem">필요한 프로그램을 직접 만들고, 만든 과정을 적습니다.</p><nav class="site-footer__links" aria-label="푸터 메뉴"><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a></nav><p class="muted" style="margin-top:1.25rem;font-size:0.82rem">© 2026 PANCO_IT. All rights reserved.</p></div></footer></div>
+    <!--
+      Google AdSense / 사이트 소유확인:
+      이제 코드를 직접 넣지 않습니다. src/site.config.ts 에서
+        adsense.client = 실제 ca-pub-XXXX,  adsense.review = true (심사) / enabled = true (운영)
+        verification.google = Search Console 인증 코드
+      로 설정하면 빌드 시 모든 페이지 <head> 에 자동 삽입됩니다 (src/lib/head.tsx).
+    -->
+  </body>
+</html>

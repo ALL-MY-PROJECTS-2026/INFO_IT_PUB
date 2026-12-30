@@ -7,6 +7,13 @@
     <language>ko</language>
     <atom:link href="https://pancoit.site/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>엑셀 용량 줄이기, 빈 행 서식과 사진이 차지하는 크기</title>
+      <link>https://pancoit.site/posts/excel-file-size-rows-photos</link>
+      <guid isPermaLink="true">https://pancoit.site/posts/excel-file-size-rows-photos</guid>
+      <pubDate>Wed, 30 Dec 2026 09:27:00 GMT</pubDate>
+      <description>내용은 500행인데 2.7MB이던 엑셀 파일이 빈 행을 삭제하자 33KB가 됐습니다. 빈 행 서식, 사진, 피벗 테이블이 차지하는 크기를 엑셀 2021로 재고 그림 압축과 xlsb 저장 결과를 정리했습니다.</description>
+    </item>
+    <item>
       <title>압축해도 용량이 그대로일 때, 사진·PDF·엑셀 ZIP 결과</title>
       <link>https://pancoit.site/posts/zip-size-not-smaller</link>
       <guid isPermaLink="true">https://pancoit.site/posts/zip-size-not-smaller</guid>
