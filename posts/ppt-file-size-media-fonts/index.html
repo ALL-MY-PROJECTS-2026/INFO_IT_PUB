@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+    <!-- 친근한 웹폰트: Do Hyeon(제목) · Gowun Dodum(본문) — 렌더 비차단 로드
+         (한글은 Google 의 unicode-range 서브셋이 효율적이라 유지하고, CSS 만 비차단으로) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap"
+      />
+    </noscript>
+    <meta name="naver-site-verification" content="55ea6272593a6f382821e6df3932406d6ad42d7b" />
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Z15X9WDPP7');(function(){function l(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-Z15X9WDPP7';document.head.appendChild(s);}if('requestIdleCallback'in window){requestIdleCallback(l,{timeout:4000});}else{window.addEventListener('load',function(){setTimeout(l,1500);});}})();</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8566399635146227" crossorigin="anonymous"></script>
+    <link rel="alternate" type="application/rss+xml" title="PANCO_IT RSS" href="https://pancoit.site/feed.xml" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PANCO_IT","url":"https://pancoit.site/","logo":"https://pancoit.site/og-default.png"}</script>
+    <title>PPT 용량 줄이기, 미디어 압축과 그림 압축 전후 크기 — PANCO_IT</title>
+    <meta name="description" content="4K 영상 20초를 넣은 88MB짜리 PPT가 미디어 압축으로 25MB가 됐습니다. 영상·사진·글꼴이 차지하는 크기를 파워포인트 2021로 재고, '이미 압축됨'이 나올 때와 영상을 잘라도 그대로일 때를 정리했습니다." />
+    <link rel="canonical" href="https://pancoit.site/posts/ppt-file-size-media-fonts/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="PANCO_IT" />
+    <meta property="og:title" content="PPT 용량 줄이기, 미디어 압축과 그림 압축 전후 크기 — PANCO_IT" />
+    <meta property="og:description" content="4K 영상 20초를 넣은 88MB짜리 PPT가 미디어 압축으로 25MB가 됐습니다. 영상·사진·글꼴이 차지하는 크기를 파워포인트 2021로 재고, '이미 압축됨'이 나올 때와 영상을 잘라도 그대로일 때를 정리했습니다." />
+    <meta property="og:url" content="https://pancoit.site/posts/ppt-file-size-media-fonts/" />
+    <meta property="og:image" content="https://pancoit.site/uploads/pptsize-01.png" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="article:published_time" content="2027-01-02T15:27" />
+    <meta property="article:modified_time" content="2027-01-02T15:27" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PPT 용량 줄이기, 미디어 압축과 그림 압축 전후 크기 — PANCO_IT" />
+    <meta name="twitter:description" content="4K 영상 20초를 넣은 88MB짜리 PPT가 미디어 압축으로 25MB가 됐습니다. 영상·사진·글꼴이 차지하는 크기를 파워포인트 2021로 재고, '이미 압축됨'이 나올 때와 영상을 잘라도 그대로일 때를 정리했습니다." />
+    <meta name="twitter:image" content="https://pancoit.site/uploads/pptsize-01.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"PPT 용량 줄이기, 미디어 압축과 그림 압축 전후 크기","description":"4K 영상 20초를 넣은 88MB짜리 PPT가 미디어 압축으로 25MB가 됐습니다. 영상·사진·글꼴이 차지하는 크기를 파워포인트 2021로 재고, '이미 압축됨'이 나올 때와 영상을 잘라도 그대로일 때를 정리했습니다.","image":"https://pancoit.site/uploads/pptsize-01.png","author":{"@type":"Person","name":"PANCO_IT"},"publisher":{"@type":"Organization","name":"PANCO_IT"},"datePublished":"2027-01-02T15:27","dateModified":"2027-01-02T15:27","mainEntityOfPage":{"@type":"WebPage","@id":"https://pancoit.site/posts/ppt-file-size-media-fonts/"},"keywords":"파워포인트, 파일 용량, 미디어 압축, 그림 압축, 글꼴 포함"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://pancoit.site/"},{"@type":"ListItem","position":2,"name":"파일 용량","item":"https://pancoit.site/category/%ED%8C%8C%EC%9D%BC%20%EC%9A%A9%EB%9F%89/"},{"@type":"ListItem","position":3,"name":"PPT 용량 줄이기, 미디어 압축과 그림 압축 전후 크기","item":"https://pancoit.site/posts/ppt-file-size-media-fonts/"}]}</script>
+    <!-- FOUC 방지: 기본은 라이트 모드, 사용자가 토글로 바꾼 경우만 그 값 사용 -->
+    <script>
+      (function () {
+        try {
+          document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-AhiH5DYI.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-BCrAd34n.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CoohVUC5.css">
+  </head>
+  <body>
+    <div id="root"><a class="skip-link" href="#main">본문으로 건너뛰기</a><header class="site-header"><div class="container site-header__inner"><a class="brand" href="/">PANCO<span>_</span>IT</a><nav class="nav" aria-label="주요 메뉴"><a href="/">홈</a><a aria-current="page" class="active" href="/posts/">전체 글</a><a href="/tools/">만든 도구</a><a href="/about/">소개</a><a href="/contact/">문의</a><button class="theme-toggle" aria-label="화면 테마: 라이트 — 누르면 보호" title="테마: 라이트 → 보호"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg></button></nav></div></header><main id="main" class="container"><div class="reading-progress" style="width:0%" aria-hidden="true"></div><div class="post-layout"><article><nav class="breadcrumbs" aria-label="현재 위치"><ol><li><a href="/">홈</a></li><li><a href="/category/%ED%8C%8C%EC%9D%BC%20%EC%9A%A9%EB%9F%89/">파일 용량</a></li><li><span aria-current="page">PPT 용량 줄이기, 미디어 압축과 그림 압축 전후 크기</span></li></ol></nav><header class="post-header"><a class="tag" href="/category/%ED%8C%8C%EC%9D%BC%20%EC%9A%A9%EB%9F%89/">파일 용량</a><h1 style="margin-top:0.75rem">PPT 용량 줄이기, 미디어 압축과 그림 압축 전후 크기</h1><div class="post-header__meta"><span>PANCO_IT</span><time dateTime="2027-01-02T15:27">2027년 1월 2일 15:27</time></div><div class="tag-row" style="margin-top:1rem"><span class="tag">#<!-- -->파워포인트</span><span class="tag">#<!-- -->파일 용량</span><span class="tag">#<!-- -->미디어 압축</span><span class="tag">#<!-- -->그림 압축</span><span class="tag">#<!-- -->글꼴 포함</span></div></header><div id="article-body" class="prose" style="margin-top:2rem"><p>4K로 찍은 20초 영상을 슬라이드에 넣고 저장하니 87,533,672바이트가 됐습니다. 파워포인트의 미디어 압축에서 HD(720p)를 고르자 24,939,729바이트로 줄었습니다(파워포인트 2021, 1월 2일 기준).</p>
+<p>휴대폰 사진 4장을 원본 그대로 넣은 파일은 그림 압축 뒤 11,708,691바이트에서 935,656바이트가 됐습니다. 영상과 사진은 줄이는 메뉴가 다르고, 글꼴 때문에 커진 파일은 두 메뉴로 줄지 않습니다.</p>
+<h2 id="pptx-안에서-큰-항목-찾기"><a href="#pptx-안에서-큰-항목-찾기">pptx 안에서 큰 항목 찾기</a></h2>
+<p>원본은 두고 복사본의 확장자를 <code>.pptx</code>에서 <code>.zip</code>으로 바꾸면 탐색기에서 안을 볼 수 있습니다. <code>ppt</code> 폴더에서 큰 항목을 찾습니다.</p>
+<table><thead><tr><th>큰 항목</th><th>원인</th><th>줄이는 방법</th></tr></thead><tbody><tr><td><code>ppt\media</code> 안의 mp4</td><td>영상</td><td>미디어 압축</td></tr><tr><td><code>ppt\media</code> 안의 jpeg, png</td><td>사진, 영상의 첫 화면 그림</td><td>그림 압축, 미디어 압축</td></tr><tr><td><code>ppt\fonts</code></td><td>파일에 함께 저장한 글꼴</td><td>글꼴 포함 설정 바꾸기</td></tr></tbody></table>
+<p>영상이 들어 있는지는 파워포인트에서도 보입니다. 파일 &gt; 정보에 <strong>미디어 압축</strong> 단추와 미디어 파일 크기가 나옵니다.</p>
+<h2 id="영상이-든-파일-미디어-압축"><a href="#영상이-든-파일-미디어-압축">영상이 든 파일, 미디어 압축</a></h2>
+<p>파일 &gt; 정보 &gt; 미디어 압축을 누르고 화질을 고릅니다. 슬라이드에 넣은 영상이 모두 바뀝니다.</p>
+<p><img alt="파워포인트 미디어 압축 메뉴. Full HD(1080p), HD(720p), 표준(480p), 실행 취소가 차례로 있고 실행 취소는 흐리게 꺼져 있다" src="/uploads/pptsize-01.png" loading="lazy"/></p>
+<table><thead><tr><th>4K 영상 20초를 넣은 파일</th><th>크기(바이트)</th></tr></thead><tbody><tr><td>압축 전</td><td>87,533,672</td></tr><tr><td>Full HD(1080p)</td><td>59,538,158</td></tr><tr><td>HD(720p)</td><td>24,939,729</td></tr><tr><td>표준(480p)</td><td>11,093,753</td></tr></tbody></table>
+<p>영상 파일은 63,396,456바이트인데 저장한 PPT가 그보다 24MB 컸습니다. 재생 전에 보이는 첫 화면이 3840×2160 PNG 그림으로 따로 들어가기 때문입니다. 미디어 압축을 하면 이 그림도 같이 작아집니다.</p>
+<p><img alt="숲속 개울 영상의 같은 장면을 나란히 놓은 모습. 왼쪽 원본은 이끼와 물줄기가 또렷하고 가운데 HD는 조금 부드러우며 오른쪽 표준은 흐리다" src="/uploads/pptsize-02.jpg" loading="lazy"/></p>
+<p class="muted">사진: I Am Sorin, Pexels</p>
+<p>왼쪽부터 원본, HD(720p), 표준(480p)이고 같은 부분을 같은 크기로 키웠습니다. 발표 화면에 크게 띄울 영상이면 HD까지, 작은 창으로 보여 줄 영상이면 표준도 쓸 만합니다.</p>
+<p>초당 30장이던 영상은 압축한 뒤 24장이 됐습니다. 움직임이 빠른 시연 영상은 저장하기 전에 한 번 재생해 봅니다. 마이크로소프트는 압축하면 영상에 포함된 자막과 대체 오디오 트랙이 없어진다고 안내합니다.</p>
+<h2 id="이미-압축됨이-나올-때"><a href="#이미-압축됨이-나올-때">&quot;이미 압축됨&quot;이 나올 때</a></h2>
+<p>1080p 영상 48초, 35,146,686바이트를 넣은 파일은 결과가 달랐습니다. Full HD와 HD를 골라도 상태 칸에 &quot;이미 압축됨&quot;이 나오고 파일은 37,429,199바이트로 그대로였습니다.</p>
+<p><img alt="파워포인트 미디어 압축 창. 바다일몰_1080p60 영상의 초기 크기가 33.5MB, 상태가 이미 압축됨으로 나온다" src="/uploads/pptsize-03.png" loading="lazy"/></p>
+<p>창 아래에는 절약된 공간이 0.0MB라 원본 미디어 파일을 그대로 사용한다고 적혀 있습니다. 압축한 결과가 원본보다 작지 않을 때 나오는 문구입니다. 표준(480p)을 고르면 26,749,636바이트까지 줄었습니다.</p>
+<p>화질을 지키면서 더 줄이려면 넣기 전에 영상을 먼저 줄입니다. <a href="/tools/video/">동영상 용량 줄이기 도구</a>는 25MB, 10MB처럼 목표 용량을 정해 줄이고, 영상을 서버로 보내지 않습니다.</p>
+<h2 id="영상-앞뒤를-잘랐는데-그대로일-때"><a href="#영상-앞뒤를-잘랐는데-그대로일-때">영상 앞뒤를 잘랐는데 그대로일 때</a></h2>
+<p>비디오 트리밍으로 20초 가운데 10초만 남기고 저장했습니다. 크기는 88,358,273바이트로 줄지 않았습니다. 재생할 구간만 정해질 뿐 잘라 낸 부분이 파일에 남아 있기 때문입니다.</p>
+<p>이 상태에서 미디어 압축을 HD로 하자 13,879,796바이트가 됐습니다. 안에 든 영상도 10초로 줄었습니다. 압축하고 저장하면 잘라 낸 앞뒤를 다시 늘릴 수 없으니 원본 PPT나 원본 영상을 남겨 둡니다.</p>
+<h2 id="사진이-든-파일-그림-압축"><a href="#사진이-든-파일-그림-압축">사진이 든 파일, 그림 압축</a></h2>
+<p>사진을 하나 누르고 그림 서식 &gt; 그림 압축을 엽니다. <strong>이 그림에만 적용</strong>이 처음부터 체크되어 있습니다. 이대로 확인을 누르면 고른 사진 한 장만 줄어드니, 파일 전체를 줄이려면 체크를 끕니다.</p>
+<p><img alt="파워포인트 그림 압축 창. 이 그림에만 적용은 꺼져 있고 잘려진 그림 영역 삭제가 체크되어 있으며 해상도는 웹(150ppi)이 선택되어 있다" src="/uploads/pptsize-04.png" loading="lazy"/></p>
+<table><thead><tr><th>사진 4장을 슬라이드 높이에 맞춰 넣은 파일</th><th>크기(바이트)</th></tr></thead><tbody><tr><td>이미지 압축 안 함</td><td>11,708,691</td></tr><tr><td>기본 설정으로 저장</td><td>7,138,961</td></tr><tr><td>그림 압축, 웹(150ppi)</td><td>935,656</td></tr></tbody></table>
+<p>3060×4080이던 세로 사진이 781×1041이 됐습니다. 슬라이드에서 보는 크기로는 괜찮지만 인쇄하거나 일부를 확대할 자료라면 인쇄(220ppi)를 고릅니다.</p>
+<p>사진을 반으로 잘라 내도 파일은 작아지지 않았습니다. 사진 4장을 모두 절반으로 자른 파일이 11,707,990바이트였습니다. <strong>잘려진 그림 영역 삭제</strong>를 켜고 그림 압축을 해야 안 보이는 부분이 지워지고, 그 뒤에는 잘라 낸 부분을 되살릴 수 없습니다.</p>
+<p>같은 사진이 여러 장에 나오는 것은 걱정하지 않아도 됩니다. 사진 한 장이 든 슬라이드를 열 장으로 복제해도 파일 안의 사진은 하나였고, 크기는 4,571,984바이트였습니다.</p>
+<h2 id="글만-있는데-용량이-클-때"><a href="#글만-있는데-용량이-클-때">글만 있는데 용량이 클 때</a></h2>
+<p>글만 있는 20장짜리 PPT는 66,729바이트입니다. 같은 파일을 글꼴을 포함해서 저장하니 설정에 따라 크게 달라졌습니다. 글꼴은 맑은 고딕입니다.</p>
+<table><thead><tr><th>글만 20장</th><th>크기(바이트)</th></tr></thead><tbody><tr><td>글꼴 포함 안 함</td><td>66,729</td></tr><tr><td>사용되는 문자만 포함</td><td>150,565</td></tr><tr><td>모든 문자 포함</td><td>12,493,903</td></tr></tbody></table>
+<p><img alt="파워포인트 저장 옵션. 파일의 글꼴 포함이 체크되어 있고 프레젠테이션에 사용되는 문자만 포함이 선택되어 있으며 아래에 모든 문자 포함이 있다" src="/uploads/pptsize-05.png" loading="lazy"/></p>
+<p>파일 &gt; 옵션 &gt; 저장의 맨 아래 <strong>파일의 글꼴 포함</strong>에서 바꿉니다. 받는 사람이 글을 고쳐야 하면 모든 문자 포함이 필요합니다. 보기만 할 파일이면 사용되는 문자만 포함으로 두고, 윈도우 기본 글꼴만 썼고 받는 사람도 윈도우를 쓴다면 체크를 꺼도 됩니다.</p>
+<h2 id="pdf로-내보낸-크기"><a href="#pdf로-내보낸-크기">PDF로 내보낸 크기</a></h2>
+<p>상대가 고칠 일이 없고 영상이 없는 자료라면 PDF로 내보내는 방법도 있습니다. 사진 4장을 원본 그대로 넣은 11,708,691바이트 파일을 PDF로 저장했습니다.</p>
+<table><thead><tr><th>PDF 만들기 최적화</th><th>크기(바이트)</th></tr></thead><tbody><tr><td>표준</td><td>1,329,058</td></tr><tr><td>최소 크기</td><td>280,312</td></tr></tbody></table>
+<p>파일 &gt; 내보내기 &gt; PDF/XPS 문서 만들기에서 저장하기 전에 최적화 항목을 고릅니다. PDF에서는 영상이 재생되지 않고 애니메이션도 빠집니다.</p>
+<p>같은 11,708,691바이트 PPT를 ZIP으로 묶으면 11,443,347바이트입니다. 안에 든 사진과 영상이 이미 압축된 형식이라 <a href="/posts/zip-size-not-smaller/">사진과 동영상을 ZIP으로 묶었을 때</a>처럼 거의 줄지 않습니다.</p>
+<p>메뉴 위치는 마이크로소프트의 <a href="https://support.microsoft.com/ko-kr/powerpoint/compress-your-media-files" target="_blank" rel="noopener noreferrer">미디어 파일 압축</a>과 <a href="https://support.microsoft.com/en-us/powerpoint/reduce-the-file-size-of-your-powerpoint-presentations" target="_blank" rel="noopener noreferrer">파워포인트 파일 크기 줄이기</a> 안내에도 나와 있습니다. 미디어 압축은 윈도우용 파워포인트에만 있고 맥과 웹 버전에는 없습니다.</p></div><div style="margin-top:3rem;padding:1.4rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface)"><strong>PANCO_IT</strong><p class="muted" style="margin-top:0.35rem">필요한 프로그램을 직접 만들고 그 과정을 적습니다</p></div><nav class="post-nav" aria-label="이전 글 다음 글"><a class="post-nav__item" href="/posts/excel-file-size-rows-photos/"><span class="post-nav__label">이전 글</span><span class="post-nav__title">엑셀 용량 줄이기, 빈 행 서식과 사진이 차지하는 크기</span></a><span></span></nav></article></div><section><div class="section-title"><h2>관련 글</h2></div><div class="bento"><a class="post-card " href="/posts/excel-file-size-rows-photos/"><span class="tag" style="align-self:flex-start">파일 용량</span><h3 style="margin-top:0.75rem">엑셀 용량 줄이기, 빈 행 서식과 사진이 차지하는 크기</h3><p>내용은 500행인데 2.7MB이던 엑셀 파일이 빈 행을 삭제하자 33KB가 됐습니다. 빈 행 서식, 사진, 피벗 테이블이 차지하는 크기를 엑셀 2021로 재고 그림 압축과 xlsb 저장 결과를 정리했습니다.</p><div class="post-card__meta"><time dateTime="2026-12-30T09:27">2026년 12월 30일 09:27</time><span>· <!-- -->엑셀, 파일 용량, 그림 압축</span></div></a><a class="post-card " href="/posts/zip-size-not-smaller/"><span class="tag" style="align-self:flex-start">파일 용량</span><h3 style="margin-top:0.75rem">압축해도 용량이 그대로일 때, 사진·PDF·엑셀 ZIP 결과</h3><p>휴대폰 사진 4장은 ZIP으로 묶어도 2.2%만 줄었고 CSV는 76.3% 줄었습니다. 사진·PDF·엑셀·동영상을 윈도우 11에서 ZIP과 7z로 압축한 결과와 용량을 줄이는 순서를 정리했습니다.</p><div class="post-card__meta"><time dateTime="2026-12-25T19:42">2026년 12월 25일 19:42</time><span>· <!-- -->파일 용량, 압축, ZIP</span></div></a><a class="post-card " href="/posts/js-video-size-tool-06-quality-time/"><span class="tag" style="align-self:flex-start">동영상 도구</span><h3 style="margin-top:0.75rem">4K 영상을 25MB로 줄일 때 1080p와 720p 화질·시간 비교 (동영상 도구 6편)</h3><p>만든 도구로 숲개울·바다 일몰 영상을 해상도·프레임·목표 용량을 바꿔 줄이고 결과 크기와 SSIM, 걸린 시간을 비교했습니다. 4K를 720p로 줄이면 4K 그대로보다 세 배 넘게 느리던 문제는 캔버스에 한 번만 그려 줄이도록 고쳐 160.7초에서 37.1초가 됐습니다.</p><div class="post-card__meta"><time dateTime="2026-12-07T19:47">2026년 12월 7일 19:47</time><span>· <!-- -->동영상 용량 줄이기, 동영상 화질, SSIM</span></div></a><a class="post-card " href="/posts/js-video-size-tool-01-requirements/"><span class="tag" style="align-self:flex-start">동영상 도구</span><h3 style="margin-top:0.75rem">Gmail 25MB·카카오톡 300MB, 동영상 첨부 제한과 줄이는 방법 (동영상 도구 1편)</h3><p>Gmail 25MB·카카오톡 300MB 제한을 원문에서 찾고, 무료 압축 사이트로 4K 1분 영상을 24MB로 줄여 본 결과와 MB 계산 기준 차이를 바탕으로 요구사항 정의서와 유스케이스를 정리했습니다.</p><div class="post-card__meta"><time dateTime="2026-11-30T23:27">2026년 11월 30일 23:27</time><span>· <!-- -->동영상 용량 줄이기, 동영상 압축, 자바스크립트</span></div></a><a class="post-card " href="/posts/js-video-size-tool-07-site/"><span class="tag" style="align-self:flex-start">동영상 도구</span><h3 style="margin-top:0.75rem">GitHub Pages에 동영상 압축 도구 올리고 요청 기록 확인하기 (동영상 도구 7편)</h3><p>동영상 용량 줄이기 도구를 pancoit.site/tools/video/에 올렸습니다. 배포 다이어그램, 옮긴 파일 크기, 영상을 넣은 뒤 요청 0건 기록, PC 폭과 휴대폰 폭에서 6편과 같은 바이트가 나온 시험을 적었습니다.</p><div class="post-card__meta"><time dateTime="2026-12-09T10:26">2026년 12월 9일 10:26</time><span>· <!-- -->동영상 용량 줄이기, GitHub Pages, 배포 다이어그램</span></div></a><a class="post-card " href="/posts/file-size-1mb-kb/"><span class="tag" style="align-self:flex-start">파일 용량</span><h3 style="margin-top:0.75rem">1MB는 몇 KB, 200KB 제한에 맞출 때 탐색기 숫자 읽는 법</h3><p>200,000바이트 파일은 윈도우 탐색기에 195KB로 나옵니다. 시험 파일 13개로 탐색기 표시와 실제 바이트를 비교하고, 200KB·10MB 제한에 맞출 때 볼 숫자를 정리했습니다.</p><div class="post-card__meta"><time dateTime="2026-12-22T11:42">2026년 12월 22일 11:42</time><span>· <!-- -->파일 용량, 1MB, KB</span></div></a></div></section></main><footer class="site-footer"><div class="container"><strong>PANCO_IT</strong><p class="muted" style="margin-top:0.4rem">필요한 프로그램을 직접 만들고, 만든 과정을 적습니다.</p><nav class="site-footer__links" aria-label="푸터 메뉴"><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a></nav><p class="muted" style="margin-top:1.25rem;font-size:0.82rem">© 2027 PANCO_IT. All rights reserved.</p></div></footer></div>
+    <!--
+      Google AdSense / 사이트 소유확인:
+      이제 코드를 직접 넣지 않습니다. src/site.config.ts 에서
+        adsense.client = 실제 ca-pub-XXXX,  adsense.review = true (심사) / enabled = true (운영)
+        verification.google = Search Console 인증 코드
+      로 설정하면 빌드 시 모든 페이지 <head> 에 자동 삽입됩니다 (src/lib/head.tsx).
+    -->
+  </body>
+</html>
